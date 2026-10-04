@@ -277,6 +277,7 @@
     });
 
     const DISPLAY_PARTIES = ['CAQ', 'LIB', 'QS', 'PQ', 'PC'];
+    const DISPLAY_LABELS = { PC: 'PCQ' };
 
     socket.addEventListener('message', function (event) {
       const data = JSON.parse(event.data);
@@ -323,7 +324,7 @@
 
         const partyNameElement = document.createElement('div');
         partyNameElement.classList.add('party-name');
-        partyNameElement.textContent = party.code;
+        partyNameElement.textContent = DISPLAY_LABELS[party.code] || party.code;
 
         const partyVoteShareElement = document.createElement('div');
         partyVoteShareElement.classList.add('party-vote-share');
