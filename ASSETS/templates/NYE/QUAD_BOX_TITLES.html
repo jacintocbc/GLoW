@@ -1,0 +1,107 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quad Box Titles</title>
+    <script src="js/spx_interface.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/spx_fonts.css" />
+    <link rel="stylesheet" type="text/css" id="DynamicTheme" href="themes/default.css" />
+    <link rel="stylesheet" href="./QUAD_BOX_TITLES/QUAD_BOX_TITLES.css">
+    <script>
+        function runTemplateUpdate() {
+            ['f1', 'f2', 'f3', 'f4'].forEach(id => {
+                const text = htmlDecode(e(id).innerHTML).trim();
+                const label = e(`${id}_gfx`);
+                label.innerText = text;
+                label.parentElement.classList.toggle('hide', text.length === 0);
+            });
+            // Bottom / Left Property
+            const wrapper = document.getElementById('custom-container');
+            wrapper.style.bottom = `${htmlDecode(e('f97').innerText)}px`;
+            wrapper.style.left = `${htmlDecode(e('f98').innerText)}px`;
+        }
+
+        function runAnimationIN() {
+        }
+
+        function runAnimationOUT() {
+            document.querySelectorAll('.box-title').forEach(box => {
+                box.style.animation = 'clipOut 0.5s ease-in forwards';
+            });
+        }
+    </script>
+    <script type="text/javascript">
+        window.SPXGCTemplateDefinition = {
+            "defversion": "1",
+            "description": "Quad Box Titles",
+            "playserver": "OVERLAY",
+            "playchannel": "2",
+            "playlayer": "15",
+            "webplayout": "15",
+            "out": "manual",
+            "dataformat": "json",
+            "uicolor": "6",
+            "DataFields": [
+                {
+                    "field": "f1",
+                    "ftype": "textfield",
+                    "title": "Top Left",
+                    "value": "Edmonton"
+                },
+                {
+                    "field": "f2",
+                    "ftype": "textfield",
+                    "title": "Top Right",
+                    "value": "Calgary"
+                },
+                {
+                    "field": "f3",
+                    "ftype": "textfield",
+                    "title": "Bottom Left",
+                    "value": "Yellowknife"
+                },
+                {
+                    "field": "f4",
+                    "ftype": "textfield",
+                    "title": "Bottom Right",
+                    "value": "Whitehorse"
+                },
+                {
+                    "field": "f97",
+                    "ftype": "number",
+                    "title": "Main Y-Axis",
+                    "value": "0"
+                },
+                {
+                    "field": "f98",
+                    "ftype": "number",
+                    "title": "Main X-Axis",
+                    "value": "0"
+                }
+            ]
+        };
+    </script>
+</head>
+
+<body>
+    <div id="wrapper">
+        <div class="container">
+            <div id="custom-container">
+                <div class="box-title top-left"><h1 id="f1_gfx">Edmonton</h1></div>
+                <div class="box-title top-right"><h1 id="f2_gfx">Calgary</h1></div>
+                <div class="box-title bottom-left"><h1 id="f3_gfx">Yellowknife</h1></div>
+                <div class="box-title bottom-right"><h1 id="f4_gfx">Whitehorse</h1></div>
+            </div>
+
+            <div style="display:none;" id="f1"></div>
+            <div style="display:none;" id="f2"></div>
+            <div style="display:none;" id="f3"></div>
+            <div style="display:none;" id="f4"></div>
+            <div style="opacity:0;" id="f97"></div>
+            <div style="opacity:0;" id="f98"></div>
+        </div>
+    </div>
+</body>
+
+</html>

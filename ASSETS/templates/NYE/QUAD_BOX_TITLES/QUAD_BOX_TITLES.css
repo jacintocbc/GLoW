@@ -1,0 +1,119 @@
+@font-face {
+    font-family: 'Radio-Canada';
+    src: url('../fonts/RadioCanada-Variable.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Radio-Canada Italic';
+    src: url('../fonts/RadioCanada-Italic-Variable.ttf') format('opentype');
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    font-family: 'Radio-Canada', sans-serif;
+}
+
+#wrapper {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.container {
+    position: absolute;
+    inset: 0;
+}
+
+/* Full-frame layer so f97 / f98 nudge all four titles together */
+#custom-container {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    width: 1920px;
+    height: 1080px;
+}
+
+/* Box layout (1920x1080): left column x 243-942, right column x 983-1682,
+   top row y 19-416, bottom row y 438-834. Titles sit in each box's top-left corner
+   to stay clear of the L3 banner. Styling matches L3_LOCATOR's white box. */
+.box-title {
+    position: absolute;
+    height: 44px;
+    width: max-content;
+    padding-right: 30px;
+    background: #f7f7f7;
+    clip-path: inset(0 100% 0 0);
+    animation: clipIn 0.5s ease-out forwards;
+}
+
+.top-left {
+    left: 243px;
+    bottom: 1017px;
+}
+
+.top-right {
+    left: 983px;
+    bottom: 1017px;
+    animation-delay: 0.1s;
+}
+
+.bottom-left {
+    left: 243px;
+    bottom: 598px;
+    animation-delay: 0.2s;
+}
+
+.bottom-right {
+    left: 983px;
+    bottom: 598px;
+    animation-delay: 0.3s;
+}
+
+h1 {
+    font-size: 30px;
+    position: relative;
+    top: 5px;
+    left: 15px;
+    margin: 0;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-5px);
+    animation: fadeInMove 0.5s ease-out 0.5s forwards;
+}
+
+.top-right h1 { animation-delay: 0.6s; }
+.bottom-left h1 { animation-delay: 0.7s; }
+.bottom-right h1 { animation-delay: 0.8s; }
+
+.hide {
+    display: none;
+}
+
+@keyframes clipIn {
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes fadeInMove {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes clipOut {
+    0% {
+        clip-path: inset(0 0 0 0);
+    }
+    100% {
+        clip-path: inset(0 100% 0 0);
+    }
+}
