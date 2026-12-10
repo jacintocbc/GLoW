@@ -1,0 +1,157 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L3 Coming Up</title>
+    <script src="js/spx_interface.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/spx_fonts.css" />
+    <link rel="stylesheet" type="text/css" id="DynamicTheme" href="themes/default.css" />
+    <link rel="stylesheet" href="./L3_COMING_UP/L3_COMING_UP.css">
+    <script>
+        function runTemplateUpdate() {
+            const withText = htmlDecode(e('f1').innerText).trim() !== 'Picture Only';
+            document.querySelector('.container').classList.toggle('with-text', withText);
+            e('text-box').classList.toggle('hide', !withText);
+
+            ['f2', 'f3'].forEach(id => {
+                const text = htmlDecode(e(id).innerText).trim();
+                e(`${id}_gfx`).innerText = text;
+                e(`${id}_gfx`).classList.toggle('hide', text.length === 0);
+            });
+
+            const imageSrc = htmlDecode(e('f4').innerText).trim();
+            if (imageSrc) {
+                e('picture').src = imageSrc;
+            }
+
+            // Photo zoom (%) and X / Y offset (px) within the 171x96 matte
+            const zoom = (parseFloat(htmlDecode(e('f5').innerText)) || 100) / 100;
+            const photoX = parseFloat(htmlDecode(e('f6').innerText)) || 0;
+            const photoY = parseFloat(htmlDecode(e('f7').innerText)) || 0;
+            e('picture').style.transform = `translate(${photoX}px, ${photoY}px) scale(${zoom})`;
+        }
+
+        function runAnimationIN() {
+        }
+
+        function runAnimationOUT() {
+            document.querySelector('.graphic').classList.add('out');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.title span span').forEach((letter, index) => {
+                letter.style.animationDelay = `${0.45 + index * 0.04}s`;
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        window.SPXGCTemplateDefinition = {
+            "defversion": "1",
+            "description": "Lower Third Coming Up",
+            "playserver": "OVERLAY",
+            "playchannel": "1",
+            "playlayer": "12",
+            "webplayout": "12",
+            "out": "manual",
+            "dataformat": "json",
+            "uicolor": "3",
+            "DataFields": [
+                {
+                    "field": "f1",
+                    "ftype": "dropdown",
+                    "title": "Variation",
+                    "value": "With Text",
+                    "items": [
+                        {
+                            "text": "With Text",
+                            "value": "With Text"
+                        },
+                        {
+                            "text": "Picture Only",
+                            "value": "Picture Only"
+                        }
+                    ]
+                },
+                {
+                    "field": "f2",
+                    "ftype": "textfield",
+                    "title": "Text Line 1",
+                    "value": "Science with"
+                },
+                {
+                    "field": "f3",
+                    "ftype": "textfield",
+                    "title": "Text Line 2",
+                    "value": "Anthony Morgan!"
+                },
+                {
+                    "field": "f4",
+                    "ftype": "filelist",
+                    "title": "Picture",
+                    "assetfolder": "./L3_COMING_UP/img",
+                    "extension": "p",
+                    "value": "./L3_COMING_UP/img/placeholder.jpg"
+                },
+                {
+                    "field": "f5",
+                    "ftype": "number",
+                    "title": "Photo Zoom",
+                    "value": "100"
+                },
+                {
+                    "field": "f6",
+                    "ftype": "number",
+                    "title": "Photo X-Axis",
+                    "value": "0"
+                },
+                {
+                    "field": "f7",
+                    "ftype": "number",
+                    "title": "Photo Y-Axis",
+                    "value": "0"
+                }
+            ]
+        };
+    </script>
+</head>
+
+<body>
+    <div id="custom-container">
+        <div class="container with-text">
+            <div class="graphic">
+                <div class="orange-box"></div>
+                <div class="top">
+                    <img class="banner-bg" src="./L3_COMING_UP/coming-up-banner.png" alt="">
+                    <div class="picture-frame"><img id="picture" class="picture" src="./L3_COMING_UP/img/placeholder.jpg" alt=""></div>
+                    <h1 class="title">
+                        <span class="line-1"><span>C</span><span>o</span><span>m</span><span>i</span><span>n</span><span>g</span></span>
+                        <span class="line-2"><span>U</span><span>p</span><span>!</span></span>
+                    </h1>
+                    <div class="gem">
+                        <svg class="gem-half" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 70 125.17" preserveAspectRatio="none">
+                            <path d="M0,125.17c34.52,0,70-28.07,70-62.59S34.52,0,0,0v125.17Z" fill="currentColor" />
+                        </svg>
+                        <svg class="gem-arc" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 34.5 125.17" preserveAspectRatio="none">
+                            <path d="M0,125.17c18.71-12.49,34.5-35.84,34.5-62.59S18.71,12.49,0,0v125.17Z" fill="currentColor" />
+                        </svg>
+                    </div>
+                </div>
+                <div id="text-box" class="text-box">
+                    <h2 id="f2_gfx">Science with</h2>
+                    <h2 id="f3_gfx">Anthony Morgan!</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display:none;" id="f1"></div>
+    <div style="display:none;" id="f2"></div>
+    <div style="display:none;" id="f3"></div>
+    <div style="display:none;" id="f4"></div>
+    <div style="display:none;" id="f5"></div>
+    <div style="display:none;" id="f6"></div>
+    <div style="display:none;" id="f7"></div>
+</body>
+
+</html>

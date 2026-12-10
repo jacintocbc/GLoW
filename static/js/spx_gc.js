@@ -3818,6 +3818,15 @@ function updatePreview(itemrow) {
                     fieldDiv.textContent = fieldData.value;
                 }
             });
+
+            // NYE - Coming Up Template: let the template apply variation / image / text itself
+            if (data.relpath.includes('L3_COMING_UP') && typeof layer1.contentWindow.update === 'function') {
+                const templateData = {};
+                data.fields.forEach((fieldData) => {
+                    templateData[fieldData.field] = fieldData.value;
+                });
+                layer1.contentWindow.update(JSON.stringify(templateData));
+            }
         }
     }
 }
