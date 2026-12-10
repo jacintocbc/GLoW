@@ -63,7 +63,7 @@ h1 {
 
 .name {
     font-size: 30px;
-    color: #19c8d1;
+    color: #EC5325;
 }
 
 .message {
@@ -79,7 +79,7 @@ h1 {
 }
 
 .img-container {
-    background: #19c8d1;
+    background: #EC5325;
     height: 500px;
     width: 380px;
     position: absolute;

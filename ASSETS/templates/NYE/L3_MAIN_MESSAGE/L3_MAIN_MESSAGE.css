@@ -133,7 +133,7 @@ h1 {
 }
 
 .spark-1-yellow-wrapper .spark-1-line {
-    background-color: #ffc212;
+    background-color: #EC5325;
     border-radius: 999px;
     position: absolute;
     animation-duration: 1s;
@@ -204,7 +204,7 @@ h1 {
 }
 
 .spark-1-blue-wrapper .spark-1-line {
-    background-color: #20bfc7;
+    background-color: #2F3ED3;
     border-radius: 999px;
     position: absolute;
     opacity: 0;
@@ -276,7 +276,7 @@ h1 {
     animation-timing-function: ease-out;
     opacity: 0;
     pointer-events: none;
-    stroke: #20bfc7; 
+    stroke: #2F3ED3; 
 }
 
 .spark-1.animate .spark-1-ring-svg {
@@ -328,7 +328,7 @@ h1 {
 }
 
 .spark-2-yellow-wrapper .spark-2-line {
-    background-color: #20bfc7;
+    background-color: #2F3ED3;
     border-radius: 999px;
     position: absolute;
     animation-duration: 1s;
@@ -399,7 +399,7 @@ h1 {
 }
 
 .spark-2-blue-wrapper .spark-2-line {
-    background-color: #ffc212;
+    background-color: #EC5325;
     border-radius: 999px;
     position: absolute;
     opacity: 0;
@@ -472,7 +472,7 @@ h1 {
     animation-timing-function: ease-out;
     opacity: 0;
     pointer-events: none;
-    color: #20bfc7;
+    color: #2F3ED3;
 }
 
 .spark-2.animate .spark-2-ring-svg {
@@ -524,7 +524,7 @@ h1 {
 }
 
 .spark-3-yellow-wrapper .spark-3-line {
-    background-color: #ffc212;
+    background-color: #EC5325;
     border-radius: 999px;
     position: absolute;
     animation-duration: 1s;
@@ -719,7 +719,7 @@ h1 {
 }
 
 .spark-4-yellow-wrapper .spark-4-line {
-    background-color: #20bfc7;
+    background-color: #2F3ED3;
     border-radius: 999px;
     position: absolute;
     animation-duration: 1s;
@@ -790,7 +790,7 @@ h1 {
 }
 
 .spark-4-blue-wrapper .spark-4-line {
-    background-color: #ffc212;
+    background-color: #EC5325;
     border-radius: 999px;
     position: absolute;
     opacity: 0;
@@ -875,7 +875,7 @@ h1 {
 }
 
 .spark-5-yellow-wrapper .spark-5-line {
-    background-color: #ffc212;
+    background-color: #EC5325;
     border-radius: 999px;
     position: absolute;
     animation-duration: 1s;
@@ -1031,7 +1031,7 @@ h1 {
 }
 
 .spark-6 .yellow-wrapper .line {
-    background-color: #ffc212;
+    background-color: #EC5325;
     border-radius: 999px;
     position: absolute;
     /* UPDATED DURATION: 1s */
@@ -1193,7 +1193,7 @@ h1 {
 /* --- CHILDREN: Handle Colors & Visibility --- */
 .spark-6 .part-1 { fill: #ed1c24; }
 .spark-6 .part-2 { fill: #ffffff; }
-.spark-6 .part-4 { fill: #20bfc7; }
+.spark-6 .part-4 { fill: #2F3ED3; }
 .spark-6 .part-3 { fill: #ffffff; }
 
 .spark-6 .ring-svg path {
@@ -1272,7 +1272,7 @@ h1 {
 }
 
 .spark-7-yellow-wrapper .spark-7-line {
-    background-color: #ffc212;
+    background-color: #EC5325;
     border-radius: 999px;
     position: absolute;
     animation-duration: 1s;
@@ -1343,7 +1343,7 @@ h1 {
 }
 
 .spark-7-blue-wrapper .spark-7-line {
-    background-color: #20bfc7;
+    background-color: #2F3ED3;
     border-radius: 999px;
     position: absolute;
     opacity: 0;
@@ -1415,7 +1415,7 @@ h1 {
     animation-timing-function: ease-out;
     opacity: 0;
     pointer-events: none;
-    stroke: #20bfc7; 
+    stroke: #2F3ED3; 
 }
 
 .spark-7.animate .spark-7-ring-svg {
@@ -1468,7 +1468,7 @@ h1 {
 }
 
 .spark-8-yellow-wrapper .spark-8-line {
-    background-color: #20bfc7;
+    background-color: #2F3ED3;
     border-radius: 999px;
     position: absolute;
     animation-duration: 1s;
@@ -1539,7 +1539,7 @@ h1 {
 }
 
 .spark-8-blue-wrapper .spark-8-line {
-    background-color: #ffc212;
+    background-color: #EC5325;
     border-radius: 999px;
     position: absolute;
     opacity: 0;
@@ -1624,7 +1624,7 @@ h1 {
 }
 
 .spark-9-yellow-wrapper .spark-9-line {
-    background-color: #ffc212;
+    background-color: #EC5325;
     border-radius: 999px;
     position: absolute;
     animation-duration: 1s;

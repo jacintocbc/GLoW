@@ -68,7 +68,7 @@ h1 {
 }
 
 .divider {
-    background-color: #ffcb12;
+    background-color: #EC5325;
     height: 55px;
     width: 5px;
     position: absolute;
@@ -79,7 +79,7 @@ h1 {
 }
 
 .wipe {
-    background-color: #ffcb12;
+    background-color: #EC5325;
     height: 55px;
     width: 0;
     position: absolute;
