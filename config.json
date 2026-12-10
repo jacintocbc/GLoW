@@ -18,7 +18,7 @@
     "hideRendererCursor": false,
     "resolution": "HD",
     "preview": "selected",
-    "renderer": "normal",
+    "renderer": "popup",
     "autoplayLocalRenderer": false,
     "recents": [
       "NYE/NYE",
@@ -41,5 +41,5 @@
   },
   "warning": "Modifications done in the SPX will overwrite this file.",
   "copyright": "(c) 2020- SPX Graphics (https://spx.graphics)",
-  "updated": "2026-12-09T20:15:35.923Z"
+  "updated": "2026-12-09T21:54:19.666Z"
 }

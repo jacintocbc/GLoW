@@ -34,10 +34,12 @@ h1 {
     position: relative;
     top: 30px;
     left: 39px;
+    text-shadow: -3px 3px 0 #F26E30;
 }
 
 .main-title {
-    color: #ffcb12;
+    color: #f7f7f7;
+    letter-spacing: -1.6px;
 }
 
 .countdown {
