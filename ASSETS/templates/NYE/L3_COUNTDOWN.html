@@ -12,6 +12,8 @@
         let countdownInterval = null; // Global variable to store the interval ID
 
         function runTemplateUpdate() {
+            const isKids = htmlDecode(e('f1').innerText).trim() === 'Kids Countdown';
+            e('label').innerText = isKids ? 'Until Kids Countdown' : 'Until Next Midnight';
         }
 
         function runAnimationIN() {
@@ -38,6 +40,7 @@
             // Minutes after Eastern midnight. Canada's NYE 2026 zones: B.C. moved to
             // permanent UTC-7 (Nov 1, 2026), so it now shares midnight with Alberta / Yukon / N.W.T.
             const timezones = {
+                "Kids Countdown": -210, // 8:30 PM Eastern
                 "Countdown 1": -90,  // Newfoundland UTC-3:30
                 "Countdown 2": -60,  // Atlantic UTC-4
                 "Countdown 3": 0,    // Eastern UTC-5
@@ -146,6 +149,10 @@
                     "value": "Countdown 3",
                     "items": [
                         {
+                            "text": "Kids Countdown (8:30 PM EST)",
+                            "value": "Kids Countdown"
+                        },
+                        {
                             "text": "Countdown 1 (10:30 PM EST)",
                             "value": "Countdown 1"
                         },
@@ -184,7 +191,7 @@
 <body>
     <div class="container">
         <h1 class="countdown" id="countdown"></h1>
-        <h2 class="timezone">Until Next Midnight</h2>
+        <h2 class="timezone" id="label">Until Next Midnight</h2>
 
         <div style="display:none;"  id="f1"></div>
         <div style="display:none;"  id="f2"></div>

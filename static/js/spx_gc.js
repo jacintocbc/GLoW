@@ -3104,6 +3104,16 @@ function updatePreview(itemrow) {
                             defaultTitleEl.style.display = 'none';
                             customTitleEl.style.display = 'flex';
                         }
+                        // Alignment
+                        if (fieldNumber == 4) {
+                            const superContainer = layer1.contentDocument.querySelector('.container');
+                            const superWrapper = layer1.contentDocument.getElementById('custom-container');
+                            const rightAligned = fieldData.value === 'Right';
+                            superContainer.classList.toggle('right', rightAligned);
+                            if (rightAligned) {
+                                superWrapper.style.left = '';
+                            }
+                        }
                     }
 
                     // NYE - QR Code Template ---------------------------------------
@@ -3805,7 +3815,7 @@ function updatePreview(itemrow) {
             });
 
             // NYE - Coming Up Template: let the template apply variation / image / text itself
-            if ((data.relpath.includes('L3_COMING_UP') || data.relpath.includes('L3_CUSTOM_MESSAGE')) && typeof layer1.contentWindow.update === 'function') {
+            if ((data.relpath.includes('L3_COMING_UP') || data.relpath.includes('L3_CUSTOM_MESSAGE') || data.relpath.includes('L3_COUNTDOWN') || data.relpath.includes('QUAD_BOX_TITLES')) && typeof layer1.contentWindow.update === 'function') {
                 const templateData = {};
                 data.fields.forEach((fieldData) => {
                     templateData[fieldData.field] = fieldData.value;
