@@ -1,0 +1,85 @@
+@font-face {
+    font-family: 'Radio-Canada';
+    src: url('../fonts/RadioCanada-Variable.ttf') format('truetype');
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    font-family: 'Radio-Canada', sans-serif;
+}
+
+/* Middle section of the L3 banner (x 392-1402, y 844-975), text aligned with the main message */
+.container {
+    position: absolute;
+    left: 392px;
+    bottom: 105px;
+    width: 1010px;
+    height: 131px;
+    padding-left: 37px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 4;
+}
+
+.line {
+    margin: 0;
+    color: #f7f7f7;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: fadeInUp 0.6s ease-out forwards 0.3s;
+}
+
+/* Two-line layout */
+.line-1 {
+    font-size: 40px;
+    line-height: 46px;
+}
+
+.line-2 {
+    font-size: 40px;
+    line-height: 46px;
+    animation-delay: 0.45s;
+}
+
+/* Single-line layout: Line 1 larger, still below the 62px main title */
+.single .line-1 {
+    font-size: 52px;
+    line-height: 60px;
+}
+
+.hide {
+    display: none;
+}
+
+.container.out .line {
+    animation: fadeOutUp 0.6s ease-in-out forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOutUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}

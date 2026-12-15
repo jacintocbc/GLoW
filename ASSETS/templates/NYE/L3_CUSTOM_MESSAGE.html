@@ -1,0 +1,67 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L3 Custom Message</title>
+    <script src="js/spx_interface.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/spx_fonts.css" />
+    <link rel="stylesheet" type="text/css" id="DynamicTheme" href="themes/default.css" />
+    <link rel="stylesheet" href="./L3_CUSTOM_MESSAGE/L3_CUSTOM_MESSAGE.css">
+    <script>
+        function runTemplateUpdate() {
+            const line1 = htmlDecode(e('f1').innerText).trim();
+            const line2 = htmlDecode(e('f2').innerText).trim();
+            e('f1_gfx').innerText = line1;
+            e('f2_gfx').innerText = line2;
+            e('f2_gfx').classList.toggle('hide', line2.length === 0);
+            document.querySelector('.container').classList.toggle('single', line2.length === 0);
+        }
+
+        function runAnimationIN() {
+        }
+
+        function runAnimationOUT() {
+            document.querySelector('.container').classList.add('out');
+        }
+    </script>
+    <script type="text/javascript">
+        window.SPXGCTemplateDefinition = {
+            "defversion": "1",
+            "description": "Lower Third Custom Message",
+            "playserver": "OVERLAY",
+            "playchannel": "1",
+            "playlayer": "9",
+            "webplayout": "9",
+            "out": "manual",
+            "dataformat": "json",
+            "uicolor": "1",
+            "DataFields": [
+                {
+                    "field": "f1",
+                    "ftype": "textfield",
+                    "title": "Line 1",
+                    "value": "Find this countdown online!"
+                },
+                {
+                    "field": "f2",
+                    "ftype": "textfield",
+                    "title": "Line 2",
+                    "value": "youtube.com/cbckids"
+                }
+            ]
+        };
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1 id="f1_gfx" class="line line-1">Find this countdown online!</h1>
+        <h1 id="f2_gfx" class="line line-2">youtube.com/cbckids</h1>
+    </div>
+
+    <div style="display:none;" id="f1"></div>
+    <div style="display:none;" id="f2"></div>
+</body>
+
+</html>

@@ -3014,21 +3014,6 @@ function updatePreview(itemrow) {
                         }
                     }
 
-                    // NYE - Countdown Template -------------------------------------
-                    if (relpath.includes('L3_COUNTDOWN')) {
-                        let timezone = undefined;
-                        if (fieldNumber == 1) {
-                            timezone = fieldData.value;
-                        }
-                        const timezoneContainer = layer1.contentDocument.querySelector('.timezone');
-                        if (timezone && timezone.includes('Mountain')) {
-                            timezoneContainer.style.fontSize = '21px';
-                        }
-                        if (timezone && timezone.includes('Newfoundland')) {
-                            timezoneContainer.style.fontSize = '23px';
-                        }
-                    }
-
                     // NYE - Host Key Template --------------------------------------
                     if (relpath.includes('L3_HOST_KEY')) {
                         if (fieldNumber == 1) {
@@ -3820,7 +3805,7 @@ function updatePreview(itemrow) {
             });
 
             // NYE - Coming Up Template: let the template apply variation / image / text itself
-            if (data.relpath.includes('L3_COMING_UP') && typeof layer1.contentWindow.update === 'function') {
+            if ((data.relpath.includes('L3_COMING_UP') || data.relpath.includes('L3_CUSTOM_MESSAGE')) && typeof layer1.contentWindow.update === 'function') {
                 const templateData = {};
                 data.fields.forEach((fieldData) => {
                     templateData[fieldData.field] = fieldData.value;

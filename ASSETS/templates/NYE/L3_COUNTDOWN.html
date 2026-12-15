@@ -12,15 +12,6 @@
         let countdownInterval = null; // Global variable to store the interval ID
 
         function runTemplateUpdate() {
-            e('f1_gfx').innerText = htmlDecode(e('f1').innerText);
-            const timezone = htmlDecode(e('f1').innerText);
-            const timezoneContainer = document.querySelector('.timezone');
-            if (timezone.includes('Mountain')) {
-                timezoneContainer.style.fontSize = '21px';
-            }
-            if (timezone.includes('Newfoundland')) {
-                timezoneContainer.style.fontSize = '23px';
-            }
         }
 
         function runAnimationIN() {
@@ -44,13 +35,21 @@
 
         function startCountdown() {
             // Timezone mappings
+            // Minutes after Eastern midnight. Canada's NYE 2026 zones: B.C. moved to
+            // permanent UTC-7 (Nov 1, 2026), so it now shares midnight with Alberta / Yukon / N.W.T.
             const timezones = {
-                "Newfoundland Countdown": -90, // UTC-3:30
-                "Atlantic Countdown": -60,    // UTC-4
-                "Eastern Countdown": 0,     // UTC-5
-                "Central Countdown": 60,     // UTC-6
-                "Mountain/Yukon Countdown": 120, // UTC-7
-                "Pacific Countdown": 180      // UTC-8
+                "Countdown 1": -90,  // Newfoundland UTC-3:30
+                "Countdown 2": -60,  // Atlantic UTC-4
+                "Countdown 3": 0,    // Eastern UTC-5
+                "Countdown 4": 60,   // Central / Saskatchewan UTC-6
+                "Countdown 5": 120,  // Mountain / B.C. / Yukon UTC-7
+                // Legacy values from rundown items saved before the rename
+                "Newfoundland Countdown": -90,
+                "Atlantic Countdown": -60,
+                "Eastern Countdown": 0,
+                "Central Countdown": 60,
+                "Mountain/Yukon Countdown": 120,
+                "Pacific Countdown": 120
             };
 
             // Get the selected timezone
@@ -116,15 +115,9 @@
 
                 let displayText;
 
-                if (isCustom || timezoneKey === "Newfoundland Countdown") {
-                    if (hours !== 0) {
-                        // Include hours for Newfoundland Countdown or Custom
-                        displayText = `${hours}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-                    } else {
-                        displayText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-                    }
+                if (hours !== 0) {
+                    displayText = `${hours}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
                 } else {
-                    // Display MM:SS for all other timezones
                     displayText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
                 }
 
@@ -149,32 +142,28 @@
                 {
                     "field": "f1",
                     "ftype": "dropdown",
-                    "title": "Time Zone",
-                    "value": "Eastern Countdown",
+                    "title": "Countdown",
+                    "value": "Countdown 3",
                     "items": [
                         {
-                            "text": "Newfoundland Countdown",
-                            "value": "Newfoundland Countdown"
+                            "text": "Countdown 1 (10:30 PM EST)",
+                            "value": "Countdown 1"
                         },
                         {
-                            "text": "Atlantic Countdown",
-                            "value": "Atlantic Countdown"
+                            "text": "Countdown 2 (11:00 PM EST)",
+                            "value": "Countdown 2"
                         },
                         {
-                            "text": "Eastern Countdown",
-                            "value": "Eastern Countdown"
+                            "text": "Countdown 3 (12:00 AM EST)",
+                            "value": "Countdown 3"
                         },
                         {
-                            "text": "Central Countdown",
-                            "value": "Central Countdown"
+                            "text": "Countdown 4 (1:00 AM EST)",
+                            "value": "Countdown 4"
                         },
                         {
-                            "text": "Mountain/Yukon Countdown",
-                            "value": "Mountain/Yukon Countdown"
-                        },
-                        {
-                            "text": "Pacific Countdown",
-                            "value": "Pacific Countdown"
+                            "text": "Countdown 5 (2:00 AM EST)",
+                            "value": "Countdown 5"
                         }
                     ]
                 },
@@ -195,7 +184,7 @@
 <body>
     <div class="container">
         <h1 class="countdown" id="countdown"></h1>
-        <h2 class="timezone" id="f1_gfx"></h2>
+        <h2 class="timezone">Until Next Midnight</h2>
 
         <div style="display:none;"  id="f1"></div>
         <div style="display:none;"  id="f2"></div>
