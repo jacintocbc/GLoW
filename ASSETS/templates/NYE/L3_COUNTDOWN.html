@@ -37,15 +37,15 @@
 
         function startCountdown() {
             // Timezone mappings
-            // Minutes after Eastern midnight. Canada's NYE 2026 zones: B.C. moved to
-            // permanent UTC-7 (Nov 1, 2026), so it now shares midnight with Alberta / Yukon / N.W.T.
+            // Minutes after Eastern midnight. Canada's NYE 2026 zones: B.C., Alberta, N.W.T. and Manitoba
+            // stopped changing clocks in 2026, so the midnights regroup as below.
             const timezones = {
                 "Kids Countdown": -210, // 8:30 PM Eastern
                 "Countdown 1": -90,  // Newfoundland UTC-3:30
                 "Countdown 2": -60,  // Atlantic UTC-4
-                "Countdown 3": 0,    // Eastern UTC-5
-                "Countdown 4": 60,   // Central / Saskatchewan UTC-6
-                "Countdown 5": 120,  // Mountain / B.C. / Yukon UTC-7
+                "Countdown 3": 0,    // Eastern + Manitoba UTC-5
+                "Countdown 4": 60,   // Saskatchewan / Alberta / N.W.T. UTC-6
+                "Countdown 5": 120,  // B.C. / Yukon UTC-7
                 // Legacy values from rundown items saved before the rename
                 "Newfoundland Countdown": -90,
                 "Atlantic Countdown": -60,

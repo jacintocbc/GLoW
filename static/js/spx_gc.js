@@ -3815,7 +3815,7 @@ function updatePreview(itemrow) {
             });
 
             // NYE - Coming Up Template: let the template apply variation / image / text itself
-            if ((data.relpath.includes('L3_COMING_UP') || data.relpath.includes('L3_CUSTOM_MESSAGE') || data.relpath.includes('L3_COUNTDOWN') || data.relpath.includes('QUAD_BOX_TITLES')) && typeof layer1.contentWindow.update === 'function') {
+            if ((data.relpath.includes('L3_COMING_UP') || data.relpath.includes('L3_CUSTOM_MESSAGE') || data.relpath.includes('L3_COUNTDOWN') || data.relpath.includes('QUAD_BOX_TITLES') || data.relpath.includes('L3_LOCATOR')) && typeof layer1.contentWindow.update === 'function') {
                 const templateData = {};
                 data.fields.forEach((fieldData) => {
                     templateData[fieldData.field] = fieldData.value;
