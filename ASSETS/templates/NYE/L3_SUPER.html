@@ -40,6 +40,12 @@
             const wrapper = document.getElementById('custom-container');
             wrapper.style.bottom = `${htmlDecode(e('f97').innerText)}px`;
             wrapper.style.left = `${htmlDecode(e('f98').innerText)}px`;
+            // Alignment
+            const rightAligned = htmlDecode(e('f4').innerText).trim() === 'Right';
+            document.querySelector('.container').classList.toggle('right', rightAligned);
+            if (rightAligned) {
+                wrapper.style.left = '';
+            }
         }
 
         function replaceSpacesWithNbsp(text) {
@@ -251,6 +257,22 @@
                     "ftype": "textfield",
                     "title": "Custom Title",
                     "value": ""
+                },
+                {
+                    "field": "f4",
+                    "ftype": "dropdown",
+                    "title": "Alignment",
+                    "value": "Left",
+                    "items": [
+                        {
+                            "text": "Left",
+                            "value": "Left"
+                        },
+                        {
+                            "text": "Right",
+                            "value": "Right"
+                        }
+                    ]
                 }
             ]
         };
@@ -279,6 +301,7 @@
                 <div style="display:none;" id="f1"></div>
                 <div style="display:none;" id="f2"></div>
                 <div style="display:none;" id="f3"></div>
+                <div style="display:none;" id="f4"></div>
                 <div style="opacity:0;" id="f97"></div>
                 <div style="opacity:0;" id="f98"></div>
             </div>

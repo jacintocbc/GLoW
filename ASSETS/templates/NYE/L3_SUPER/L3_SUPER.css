@@ -36,6 +36,17 @@ body {
     left: 0px;
 }
 
+/* Right-aligned: right edge lines up with L3_COMING_UP (x 1786), above the right gem */
+.container.right {
+    left: auto;
+    right: 134px;
+}
+
+.container.right #custom-container {
+    left: auto;
+    right: 0;
+}
+
 h1 {
     font-size: 45px;
     font-weight: 900;
