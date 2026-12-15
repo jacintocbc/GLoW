@@ -3014,6 +3014,14 @@ function updatePreview(itemrow) {
                         }
                     }
 
+                    // NYE - Main Message: orange title shadow toggle
+                    if (relpath.includes('L3_MAIN_MESSAGE') && fieldNumber == 2) {
+                        const mainContainer = layer1.contentDocument.querySelector('.container');
+                        if (mainContainer) {
+                            mainContainer.classList.toggle('no-shadow', fieldData.value === 'Off');
+                        }
+                    }
+
                     // NYE - Host Key Template --------------------------------------
                     if (relpath.includes('L3_HOST_KEY')) {
                         if (fieldNumber == 1) {

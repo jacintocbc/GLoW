@@ -16,6 +16,8 @@
 
         function runTemplateUpdate() {
             timeCode = document.getElementById('f1').innerText;
+            const shadowOff = htmlDecode(e('f2').innerText).trim() === 'Off';
+            document.querySelector('.container').classList.toggle('no-shadow', shadowOff);
             sequenceDuration = 300000;
             clearInterval(sequenceInterval);
             sequenceInterval = setInterval(runSequence, sequenceDuration);
@@ -224,6 +226,22 @@
                     ]
                 },
                 {
+                    "field": "f2",
+                    "ftype": "dropdown",
+                    "title": "Orange Title Shadow",
+                    "value": "On",
+                    "items": [
+                        {
+                            "text": "On",
+                            "value": "On"
+                        },
+                        {
+                            "text": "Off",
+                            "value": "Off"
+                        }
+                    ]
+                },
+                {
                     "ftype": "spacer"
                 }
             ]
@@ -424,6 +442,7 @@
         </div>
 
         <div style="display:none;"  id="f1"></div>
+        <div style="display:none;"  id="f2"></div>
     </div>
 </body>
 
