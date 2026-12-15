@@ -15,7 +15,7 @@
         let sequenceDuration = 300000;
 
         function runTemplateUpdate() {
-            timeCode = document.getElementById('f1').innerText;
+            timeCode = document.getElementById('f1').innerText.trim();
             const shadowOff = htmlDecode(e('f2').innerText).trim() === 'Off';
             document.querySelector('.container').classList.toggle('no-shadow', shadowOff);
             sequenceDuration = 300000;
@@ -109,55 +109,179 @@
         }
 
         const locations = {
-            NT: [
-                "St. John’s", "Mount Pearl", "Clarenville", "Grand Bank", "Fortune",
-                "Point May", "Chance Cove", "Fogo Island", "Musgrave Harbour", 
-                "Stephenville", "Flowers Cove", "Three Mile Rock", "Port Saunders", 
-                "Bishop’s Falls", "Baie Verte", "Deer Lake", "St. Alban’s", 
-                "Grand Falls-Windsor", "Harbour Main", "Paradise", "Placentia", 
-                "Conception Bay South", "Bay Bulls", "Burnt Cove", "Cootes Pond"
+            // Newfoundland
+            "Countdown 1": [
+                "St. John’s",
+                "Mount Pearl",
+                "Clarenville",
+                "Grand Bank",
+                "Fortune",
+                "Point May",
+                "Chance Cove",
+                "Fogo Island",
+                "Musgrave Harbour",
+                "Stephenville",
+                "Flowers Cove",
+                "Three Mile Rock",
+                "Port Saunders",
+                "Bishop’s Falls",
+                "Baie Verte",
+                "Deer Lake",
+                "St. Alban’s",
+                "Grand Falls-Windsor",
+                "Harbour Main",
+                "Paradise",
+                "Placentia",
+                "Conception Bay South",
+                "Bay Bulls",
+                "Burnt Cove",
+                "Cootes Pond"
             ],
-            AT: [
-                "Charlottetown", "Cape Breton Island", "Fredericton", "Cavendish", 
-                "Bridgewater", "Bathurst", "Labrador City", "Bay Fortune", 
-                "Wolfville", "Grand Falls", "Halifax", "Quispamsis", "Kensington", 
-                "Oromocto", "Antigonish", "Miscouche", "Digby", "Moncton", "Tignish", 
-                "Pictou", "Saint John", "Tyne Valley", "Yarmouth", "Caraquet", 
+            // Atlantic
+            "Countdown 2": [
+                "Charlottetown",
+                "Cape Breton Island",
+                "Fredericton",
+                "Cavendish",
+                "Bridgewater",
+                "Bathurst",
+                "Labrador City",
+                "Bay Fortune",
+                "Wolfville",
+                "Grand Falls",
+                "Halifax",
+                "Quispamsis",
+                "Kensington",
+                "Oromocto",
+                "Antigonish",
+                "Miscouche",
+                "Digby",
+                "Moncton",
+                "Tignish",
+                "Pictou",
+                "Saint John",
+                "Tyne Valley",
+                "Yarmouth",
+                "Caraquet",
                 "Cardigan"
             ],
-            ET: [
-                "Iqaluit", "Mirabel", "Kimmirut", "Brantford", "Trois-Rivières", 
-                "Strathroy", "Kuujjuaq", "Timmins", "Rivière-du-Loup", "North Bay", 
-                "Rimouski", "Chicoutimi", "Saguenay", "Ingersoll", "Petrolia", 
-                "Tilbury", "Cornwall", "Thunder Bay", "Laval", "Portneuf", 
-                "Burlington", "Baie-Comeau", "Oshawa", "Gaspé", "Turkey Point", 
-                "Waterdown"
+            // Eastern + Manitoba
+            "Countdown 3": [
+                "Iqaluit",
+                "Mirabel",
+                "Kimmirut",
+                "Trois-Rivières",
+                "Strathroy",
+                "Kuujjuaq",
+                "Timmins",
+                "Rivière-du-Loup",
+                "North Bay",
+                "Rimouski",
+                "Saguenay",
+                "Ingersoll",
+                "Petrolia",
+                "Tilbury",
+                "Cornwall",
+                "Thunder Bay",
+                "Laval",
+                "Portneuf",
+                "Hamilton",
+                "Oshawa",
+                "Gaspé",
+                "Grand Bend",
+                "Waterdown",
+                "Flin Flon",
+                "The Pas",
+                "Churchill",
+                "Winkler",
+                "Neepawa",
+                "Lac du Bonnet",
+                "Swan River",
+                "Thompson",
+                "Steinbach",
+                "Dawson Bay",
+                "Qamani'tuaq",
+                "Mistuhekasookun"
             ],
-            CT: [
-                "Flin Flon", "La Loche", "Arviat", "The Pas", "La Ronge", 
-                "Kindersley", "Yorkton", "Qamani'tuaq", "Mistuhekasookun", 
-                "Churchill", "Melville", "Weyburn", "Prince Albert", "Stanley Mission", 
-                "Neepawa", "Humboldt", "Meadow Lake", "Winkler", "Lac du Bonnet", 
-                "Swan River", "Estevan", "Fort Qu'Appelle", "Thompson", 
-                "Steinbach", "Dawson Bay"
+            // Saskatchewan / Alberta / N.W.T.
+            "Countdown 4": [
+                "La Loche",
+                "Arviat",
+                "Kindersley",
+                "Yorkton",
+                "Melville",
+                "Weyburn",
+                "Prince Albert",
+                "La Ronge",
+                "Stanley Mission",
+                "Humboldt",
+                "Meadow Lake",
+                "Estevan",
+                "Fort Qu'Appelle",
+                "Red Deer",
+                "Yellowknife",
+                "Okotoks",
+                "Hay River",
+                "Jasper",
+                "Behchokǫ̀",
+                "Wekweètì",
+                "Grande Prairie",
+                "Inuvik",
+                "Whatì",
+                "Fort McMurray",
+                "High Level",
+                "Kugluktuk",
+                "Peerless Lake",
+                "Medicine Hat",
+                "Aklavik",
+                "Airdrie",
+                "Canmore",
+                "Fox Creek",
+                "Keg River",
+                "Lac La Biche",
+                "Steen River",
+                "Tuktoyaktuk"
             ],
-            MT: [
-                "Red Deer", "Yellowknife", "Okotoks", "Old Crow", "Hay River", 
-                "Jasper", "Behchokǫ̀", "Wekweètì", "Whitehorse", "Tuktoyaktuk", 
-                "Grande Prairie", "Dawson City", "Inuvik", "Whatì", "Creston", 
-                "Fort McMurray", "High Level", "Kugluktuk", "Peerless Lake", 
-                "Burwash Landing", "Medicine Hat", "Aklavik", "Airdrie", 
-                "Liard River", "Canmore", "Fox Creek", "Keg River", "Lac La Biche", 
-                "Kimball", "Steen River", "Fort St. John"
-            ],
-            PT: [
-                "Osoyoos", "Lillooet", "Nanaimo", "Kyuquot", "Hope",
-                "Williams Lake", "Prince Rupert", "Burns Lake", "Chilliwack",
-                "Bowen Island", "Maple Ridge", "Langley", "Vancouver", "Victoria", 
-                "Kamloops", "Revelstoke", "Winter Harbour", "Iskut", "100 Mile House", 
-                "Surrey", "Powell River", "Blue River", "Fraser", "Whistler", "Kaslo"
+            // B.C. / Yukon
+            "Countdown 5": [
+                "Fort St. John",
+                "Old Crow",
+                "Creston",
+                "Burwash Landing",
+                "Liard River",
+                "Whitehorse",
+                "Dawson City",
+                "Osoyoos",
+                "Lillooet",
+                "Nanaimo",
+                "Kyuquot",
+                "Hope",
+                "Williams Lake",
+                "Prince Rupert",
+                "Burns Lake",
+                "Chilliwack",
+                "Bowen Island",
+                "Maple Ridge",
+                "Langley",
+                "Vancouver",
+                "Victoria",
+                "Kamloops",
+                "Revelstoke",
+                "Winter Harbour",
+                "Richmond",
+                "Iskut",
+                "100 Mile House",
+                "Surrey",
+                "Powell River",
+                "Blue River",
+                "Whistler",
+                "Haida Gwaii",
+                "Kaslo"
             ]
         };
+
+        // Rundown items saved before the rename used two-letter codes
+        const legacyTimeCodes = { NT: "Countdown 1", AT: "Countdown 2", ET: "Countdown 3", CT: "Countdown 4", MT: "Countdown 4", PT: "Countdown 5" };
 
         function triggerLocations(timeCode) {
             const locationSpan = document.querySelector('.location');
@@ -167,7 +291,7 @@
 
         function startCountdown(timeCode) {
             clearInterval(interval);
-            const selectedArray = locations[timeCode];
+            const selectedArray = locations[legacyTimeCodes[timeCode] || timeCode] || locations["Countdown 3"];
             let count = 0;
             let maxItems = selectedArray.length;
             interval = setInterval(() => {
@@ -196,32 +320,28 @@
                 {
                     "field": "f1",
                     "ftype": "dropdown",
-                    "title": "Time Zone",
-                    "value": "ET",
+                    "title": "Countdown",
+                    "value": "Countdown 3",
                     "items": [
                         {
-                            "text": "Newfoundland",
-                            "value": "NT"
+                            "text": "Countdown 1 (10:30 PM EST)",
+                            "value": "Countdown 1"
                         },
                         {
-                            "text": "Atlantic",
-                            "value": "AT"
+                            "text": "Countdown 2 (11:00 PM EST)",
+                            "value": "Countdown 2"
                         },
                         {
-                            "text": "Eastern",
-                            "value": "ET"
+                            "text": "Countdown 3 (12:00 AM EST)",
+                            "value": "Countdown 3"
                         },
                         {
-                            "text": "Central",
-                            "value": "CT"
+                            "text": "Countdown 4 (1:00 AM EST)",
+                            "value": "Countdown 4"
                         },
                         {
-                            "text": "Mountain",
-                            "value": "MT"
-                        },
-                        {
-                            "text": "Pacific",
-                            "value": "PT"
+                            "text": "Countdown 5 (2:00 AM EST)",
+                            "value": "Countdown 5"
                         }
                     ]
                 },
