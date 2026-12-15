@@ -10,11 +10,13 @@
     <link rel="stylesheet" href="./QUAD_BOX_TITLES/QUAD_BOX_TITLES.css">
     <script>
         function runTemplateUpdate() {
+            const topOnly = htmlDecode(e('f5').innerText).trim() === 'Top 2 Only';
             ['f1', 'f2', 'f3', 'f4'].forEach(id => {
                 const text = htmlDecode(e(id).innerHTML).trim();
                 const label = e(`${id}_gfx`);
                 label.innerText = text;
-                label.parentElement.classList.toggle('hide', text.length === 0);
+                const isBottom = id === 'f3' || id === 'f4';
+                label.parentElement.classList.toggle('hide', text.length === 0 || (topOnly && isBottom));
             });
             // Bottom / Left Property
             const wrapper = document.getElementById('custom-container');
@@ -43,6 +45,22 @@
             "dataformat": "json",
             "uicolor": "6",
             "DataFields": [
+                {
+                    "field": "f5",
+                    "ftype": "dropdown",
+                    "title": "Boxes",
+                    "value": "All 4 Boxes",
+                    "items": [
+                        {
+                            "text": "All 4 Boxes",
+                            "value": "All 4 Boxes"
+                        },
+                        {
+                            "text": "Top 2 Only",
+                            "value": "Top 2 Only"
+                        }
+                    ]
+                },
                 {
                     "field": "f1",
                     "ftype": "textfield",
@@ -98,6 +116,7 @@
             <div style="display:none;" id="f2"></div>
             <div style="display:none;" id="f3"></div>
             <div style="display:none;" id="f4"></div>
+            <div style="display:none;" id="f5"></div>
             <div style="opacity:0;" id="f97"></div>
             <div style="opacity:0;" id="f98"></div>
         </div>
