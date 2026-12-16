@@ -9,41 +9,80 @@
     <link rel="stylesheet" type="text/css" id="DynamicTheme" href="themes/default.css" />
     <link rel="stylesheet" href="./L3_HOST_KEY/L3_HOST_KEY.css">
     <script>
+        const DOUBLE_GEM_REST_X = 780;
+        const DOUBLE_WIPE_SECONDS = 0.75;
+        const HOST_FONT = '900 45px "Radio-Canada"';
+        const FONT_WAIT_MS = 1000;
+        const HOSTS = {
+            'Adrienne': { bars: ['.host-1-alt'], group: 'group1' },
+            'Adrienne / Jann': { bars: ['.host-1', '.host-2'], group: 'group2' },
+            'Ian': { bars: ['.host-3'], group: 'group1' },
+            'Ian / Andrew': { bars: ['.host-3', '.host-4'], group: 'group2' }
+        };
+        let outTimer = null;
+        let updateId = 0;
+
+        // SPX can re-use this page across triggers, so every update starts from a clean slate
+        function resetHostKey(container) {
+            clearTimeout(outTimer);
+            container.style.animation = '';
+            container.style.display = '';
+            container.classList.remove('single', 'double', 'wait-fonts');
+            ['--gem-start', '--gem-travel', '--dbl-start', '--dbl-travel', '--dbl-rest', '--dbl-glide-dur'].forEach(v => container.style.removeProperty(v));
+            container.querySelectorAll('.name-bar, .pre-gem').forEach(el => el.classList.add('hide'));
+            container.querySelectorAll('.lead-bar').forEach(el => el.classList.remove('lead-bar'));
+            // Flush styles so the CSS animations restart when elements are un-hidden
+            void container.offsetWidth;
+        }
+
         function runTemplateUpdate() {
-            const hostChoice = htmlDecode(e('f1').innerText);
-            const host1 = document.querySelector('.host-1');
-            const host1Alt = document.querySelector('.host-1-alt');
-            const host2 = document.querySelector('.host-2');
-            const host3 = document.querySelector('.host-3');
-            const host4 = document.querySelector('.host-4');
-            const group1 = document.getElementById('group1');
-            const group2 = document.getElementById('group2');
-            if (hostChoice == 'Adrienne') {
-                host1Alt.classList.remove('hide');
-                group1.classList.remove('hide');
-            } else if (hostChoice == 'Adrienne / Jann') {
-                host1.classList.remove('hide');
-                host2.classList.remove('hide');
-                group2.classList.remove('hide');
-            } else if (hostChoice == 'Ian') {
-                host3.classList.remove('hide');
-                group1.classList.remove('hide');
-            } else if (hostChoice == 'Ian / Andrew') {
-                host3.classList.remove('hide');
-                host4.classList.remove('hide');
-                group2.classList.remove('hide');
-            }
-            const singleBar = hostChoice == 'Adrienne' ? host1Alt : hostChoice == 'Ian' ? host3 : null;
-            if (singleBar) {
-                const container = document.querySelector('.container');
-                container.classList.add('single');
-                // Re-measure once fonts load since the bar width depends on the text
-                const syncGemWipe = () => {
-                    container.style.setProperty('--gem-start', `${singleBar.offsetLeft}px`);
-                    container.style.setProperty('--gem-travel', `${singleBar.offsetWidth}px`);
-                };
-                syncGemWipe();
-                document.fonts.ready.then(syncGemWipe);
+            const container = document.querySelector('.container');
+            const thisUpdate = ++updateId;
+            resetHostKey(container);
+            const host = HOSTS[htmlDecode(e('f1').innerText).trim()];
+            if (!host) return;
+            const isDouble = host.bars.length > 1;
+            const leadBar = document.querySelector(host.bars[0]);
+            container.classList.add(isDouble ? 'double' : 'single');
+            leadBar.classList.add('lead-bar');
+            host.bars.forEach(sel => document.querySelector(sel).classList.remove('hide'));
+            document.getElementById(host.group).classList.remove('hide');
+
+            // Measure the lead bar once, then start every animation with those final values.
+            // CSS-var keyframes are captured when a (composited) animation starts, so changing
+            // them mid-animation makes the gems snap at the end - hence no re-measuring later.
+            const startAnimations = () => {
+                if (thisUpdate !== updateId) return;
+                if (isDouble) {
+                    container.style.setProperty('--dbl-start', `${leadBar.offsetLeft}px`);
+                    container.style.setProperty('--dbl-travel', `${leadBar.offsetWidth}px`);
+                    // Gems come to rest where they always have, before the second name
+                    const rest = Math.max(0, DOUBLE_GEM_REST_X - leadBar.offsetLeft - leadBar.offsetWidth);
+                    container.style.setProperty('--dbl-rest', `${rest}px`);
+                    // Wipe exits at speed W/T (bezier end slope 1); glide starts at 2R/D (quadratic ease-out), so D = 2R * T / W
+                    container.style.setProperty('--dbl-glide-dur', `${(2 * rest * DOUBLE_WIPE_SECONDS / leadBar.offsetWidth).toFixed(3)}s`);
+                } else {
+                    container.style.setProperty('--gem-start', `${leadBar.offsetLeft}px`);
+                    container.style.setProperty('--gem-travel', `${leadBar.offsetWidth}px`);
+                }
+                void container.offsetWidth;
+                // Start only once frames are actually being rendered: when SPX reloads the
+                // template with the font already cached, this runs straight from onload and
+                // the wipe would otherwise play out before the first visible frame
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    if (thisUpdate !== updateId) return;
+                    container.classList.remove('wait-fonts');
+                }));
+            };
+            // The bar width depends on the font, so hold the animations until it has loaded
+            container.classList.add('wait-fonts');
+            if (document.fonts.check(HOST_FONT)) {
+                startAnimations();
+            } else {
+                Promise.race([
+                    document.fonts.load(HOST_FONT).catch(() => {}),
+                    new Promise(res => setTimeout(res, FONT_WAIT_MS))
+                ]).then(startAnimations);
             }
         }
 
@@ -53,7 +92,8 @@
         function runAnimationOUT() {
             const container = document.querySelector('.container');
             container.style.animation = 'fadeOut 0.5s linear forwards';
-            setTimeout(() => {
+            clearTimeout(outTimer);
+            outTimer = setTimeout(() => {
                 container.style.display = 'none';
             }, 500);
         }
@@ -129,44 +169,46 @@
         </div>
 
         <div class="pre-gem shift-left-alt hide" id="group2">
-            <svg class="pre-img-1 delay-1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 65 125.17">
-                <path d="M0,125.17c34.52,0,65-28.07,65-62.59S34.52,0,0,0v125.17Z" fill="currentColor" />
-            </svg>
-            <svg class="pre-img-2 delay-2" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 125.17 125.17">
-                <path d="M62.59,125.17C28.02,125.17,0,97.15,0,62.59S28.02,0,62.59,0s62.59,28.02,62.59,62.59-28.02,62.59-62.59,62.59" fill="currentColor" />
-            </svg>
-            <svg class="pre-img-3 delay-3" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 65 125.17">
-                <path d="M0,125.17c34.52,0,65-28.07,65-62.59S34.52,0,0,0v125.17Z" fill="currentColor" />
-            </svg>
-            <svg class="pre-img-4 delay-4" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 30 125.17">
-                <path d="M0,125.17c18.71-12.49,30-35.84,30-62.59S18.71,12.49,0,0v125.17Z" fill="currentColor" />
-            </svg>
-            <svg class="pre-img-5 delay-5" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 30 125.17">
-                <path d="M0,125.17c18.71-12.49,30-35.84,30-62.59S18.71,12.49,0,0v125.17Z" fill="currentColor" />
-            </svg>
-            <svg class="pre-img-6 delay-6" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 65 125.17">
-                <path d="M0,125.17c34.52,0,65-28.07,65-62.59S34.52,0,0,0v125.17Z" fill="currentColor" />
-            </svg>
-            <svg class="pre-img-7 delay-7" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 125.17 125.17">
-                <path d="M62.59,125.17C28.02,125.17,0,97.15,0,62.59S28.02,0,62.59,0s62.59,28.02,62.59,62.59-28.02,62.59-62.59,62.59" fill="currentColor" />
-            </svg>
+            <div class="gem-track">
+                <svg class="pre-img-1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 65 125.17">
+                    <path d="M0,125.17c34.52,0,65-28.07,65-62.59S34.52,0,0,0v125.17Z" fill="currentColor" />
+                </svg>
+                <svg class="pre-img-2" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 125.17 125.17">
+                    <path d="M62.59,125.17C28.02,125.17,0,97.15,0,62.59S28.02,0,62.59,0s62.59,28.02,62.59,62.59-28.02,62.59-62.59,62.59" fill="currentColor" />
+                </svg>
+                <svg class="pre-img-3" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 65 125.17">
+                    <path d="M0,125.17c34.52,0,65-28.07,65-62.59S34.52,0,0,0v125.17Z" fill="currentColor" />
+                </svg>
+                <svg class="pre-img-4" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 30 125.17">
+                    <path d="M0,125.17c18.71-12.49,30-35.84,30-62.59S18.71,12.49,0,0v125.17Z" fill="currentColor" />
+                </svg>
+                <svg class="pre-img-5" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 30 125.17">
+                    <path d="M0,125.17c18.71-12.49,30-35.84,30-62.59S18.71,12.49,0,0v125.17Z" fill="currentColor" />
+                </svg>
+                <svg class="pre-img-6" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 65 125.17">
+                    <path d="M0,125.17c34.52,0,65-28.07,65-62.59S34.52,0,0,0v125.17Z" fill="currentColor" />
+                </svg>
+                <svg class="pre-img-7" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 125.17 125.17">
+                    <path d="M62.59,125.17C28.02,125.17,0,97.15,0,62.59S28.02,0,62.59,0s62.59,28.02,62.59,62.59-28.02,62.59-62.59,62.59" fill="currentColor" />
+                </svg>
+            </div>
         </div>
 
         <div class="row">
             <div class="hide name-bar host-1-alt">
-                <h1>Adrienne Arsenault</h1>
+                <div class="bar-fill"><h1>Adrienne Arsenault</h1></div>
             </div>
             <div class="hide name-bar host-1">
-                <h1>Adrienne Arsenault</h1>
+                <div class="bar-fill"><h1>Adrienne Arsenault</h1></div>
             </div>
             <div class="hide name-bar host-2">
-                <h1>Jann Arden</h1>
+                <div class="bar-fill"><h1>Jann Arden</h1></div>
             </div>
             <div class="hide name-bar host-3">
-                <h1>Ian Hanomansing</h1>
+                <div class="bar-fill"><h1>Ian Hanomansing</h1></div>
             </div>
             <div class="hide name-bar host-4">
-                <h1>Andrew Phung</h1>
+                <div class="bar-fill"><h1>Andrew Phung</h1></div>
             </div>
         </div>
 

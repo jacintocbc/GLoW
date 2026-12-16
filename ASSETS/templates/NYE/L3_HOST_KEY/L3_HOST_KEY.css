@@ -45,12 +45,37 @@ h1 {
     max-width: 90vw;
     display: inline-block;
     height: 70px;
-    background: #f7f7f7;
     opacity: 0;
     animation: fadeWipeIn 0.7s ease-in-out forwards 0.4s;
     clip-path: inset(0 100% 0 0);
     position: relative;
     top: 8px;
+}
+
+.bar-fill {
+    display: flow-root;
+    height: 100%;
+    background: #f7f7f7;
+}
+
+/*
+ * Lead (gem-wiped) bar: revealed with a transform mask instead of an animated clip-path
+ * so it runs on the compositor alongside the gems. The bar slides in from the left as an
+ * overflow window while its fill counter-slides, keeping the name still while the
+ * window's right edge sweeps across it.
+ */
+.name-bar.lead-bar {
+    opacity: 1;
+    clip-path: none;
+    overflow: hidden;
+    transform: translateX(-100%);
+    will-change: transform;
+    animation: none;
+}
+
+.lead-bar .bar-fill {
+    transform: translateX(100%);
+    will-change: transform;
 }
 
 .host-1-alt {
@@ -75,6 +100,10 @@ h1 {
 
 .hide {
     display: none;
+}
+
+.container.wait-fonts * {
+    animation: none !important;
 }
 
 @keyframes fadeWipeIn {
@@ -105,10 +134,12 @@ h1 {
 }
 
 /* Single host: the bar's reveal edge tracks the gem group's left edge */
-.container.single .name-bar {
-    opacity: 1;
-    will-change: clip-path;
-    animation: wipeReveal 0.75s cubic-bezier(0.45, 0, 0.55, 1) forwards 0.05s;
+.container.single .lead-bar {
+    animation: maskWindow 0.75s cubic-bezier(0.45, 0, 0.55, 1) forwards 0.05s;
+}
+
+.container.single .lead-bar .bar-fill {
+    animation: maskFill 0.75s cubic-bezier(0.45, 0, 0.55, 1) forwards 0.05s;
 }
 
 @keyframes gemWipe {
@@ -120,26 +151,64 @@ h1 {
     }
 }
 
-@keyframes wipeReveal {
+@keyframes maskWindow {
     from {
-        clip-path: inset(0 100% 0 0);
+        transform: translateX(-100%);
     }
     to {
-        clip-path: inset(0 0 0 0);
+        transform: translateX(0);
     }
 }
 
+@keyframes maskFill {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/*
+ * Double host: the gems wipe across the first name with the same start and length as
+ * the solo wipe (locked to the bar's reveal edge), but leave it at a steady speed
+ * instead of stopping, then glide on to rest before the second name (ease-out). The
+ * glide's duration is set in JS so its starting speed matches the wipe's end speed.
+ */
 .shift-left-alt {
-    left: 270px;
-    animation: shiftLeftAlt 0.7s linear forwards 0.9s;
+    left: var(--dbl-start, 0px);
+    will-change: transform;
+    animation: dblGemGlide var(--dbl-glide-dur, 1s) cubic-bezier(0.333, 0.667, 0.667, 1) forwards 0.8s;
 }
 
-@keyframes shiftLeftAlt {
+.shift-left-alt .gem-track {
+    will-change: transform;
+    animation: dblGemWipe 0.75s cubic-bezier(0.45, 0, 0.6, 0.6) forwards 0.05s;
+}
+
+.container.double .lead-bar {
+    animation: maskWindow 0.75s cubic-bezier(0.45, 0, 0.6, 0.6) forwards 0.05s;
+}
+
+.container.double .lead-bar .bar-fill {
+    animation: maskFill 0.75s cubic-bezier(0.45, 0, 0.6, 0.6) forwards 0.05s;
+}
+
+@keyframes dblGemWipe {
     from {
-        left: 270px;
+        transform: translateX(0);
     }
     to {
-        left: 780px;
+        transform: translateX(var(--dbl-travel, 452px));
+    }
+}
+
+@keyframes dblGemGlide {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(var(--dbl-rest, 328px));
     }
 }
 
@@ -188,34 +257,6 @@ h1 {
     color: #f9f9f9;
     opacity: 0;
     animation: fadeInOut 1.1s linear forwards 0.6s;
-}
-
-.delay-1 {
-    animation-delay: 0.9s;
-}
-
-.delay-2 {
-    animation-delay: 1s;
-}
-
-.delay-3 {
-    animation-delay: 1.1s;
-}
-
-.delay-4 {
-    animation-delay: 1.2s;
-}
-
-.delay-5 {
-    animation-delay: 1.3s;
-}
-
-.delay-6 {
-    animation-delay: 1.4s;
-}
-
-.delay-7 {
-    animation-delay: 1.5s;
 }
 
 @keyframes fadeInOut {
