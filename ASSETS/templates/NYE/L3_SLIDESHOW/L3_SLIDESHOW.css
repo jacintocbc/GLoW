@@ -108,18 +108,18 @@ h1 {
 
 /*
  * Page change: the outgoing picture (and text) is wiped off right-to-left, uncovering the
- * orange, then the incoming one wipes on in the same direction. Ease-in into ease-out so
- * the two halves read as one continuous sweep.
+ * orange, then the incoming one wipes on in the same direction. Both use a gentle sine
+ * ease-in-out so each wipe glides in and settles, with a soft beat on the orange between.
  */
 .page.incoming h1,
 .page.incoming .img-container img {
-    animation: reveal 0.6s cubic-bezier(0, 0.55, 0.45, 1) forwards;
+    animation: reveal 0.7s cubic-bezier(0.37, 0, 0.63, 1) forwards;
 }
 
 /* After .incoming so a page that came in as incoming can still leave */
 .page.leaving h1,
 .page.leaving .img-container img {
-    animation: wipeOff 0.45s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+    animation: wipeOff 0.55s cubic-bezier(0.37, 0, 0.63, 1) forwards;
 }
 
 @keyframes wipeOff {
