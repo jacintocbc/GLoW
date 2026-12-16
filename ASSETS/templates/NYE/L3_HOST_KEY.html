@@ -33,6 +33,18 @@
                 host4.classList.remove('hide');
                 group2.classList.remove('hide');
             }
+            const singleBar = hostChoice == 'Adrienne' ? host1Alt : hostChoice == 'Ian' ? host3 : null;
+            if (singleBar) {
+                const container = document.querySelector('.container');
+                container.classList.add('single');
+                // Re-measure once fonts load since the bar width depends on the text
+                const syncGemWipe = () => {
+                    container.style.setProperty('--gem-start', `${singleBar.offsetLeft}px`);
+                    container.style.setProperty('--gem-travel', `${singleBar.offsetWidth}px`);
+                };
+                syncGemWipe();
+                document.fonts.ready.then(syncGemWipe);
+            }
         }
 
         function runAnimationIN() {

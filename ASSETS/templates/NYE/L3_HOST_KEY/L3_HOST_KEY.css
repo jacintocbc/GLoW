@@ -99,21 +99,39 @@ h1 {
 }
 
 .shift-left {
-    animation: shiftLeft 0.3s linear forwards 0.7s;
+    left: var(--gem-start, -95px);
+    will-change: transform;
+    animation: gemWipe 0.75s cubic-bezier(0.45, 0, 0.55, 1) forwards 0.05s;
+}
+
+/* Single host: the bar's reveal edge tracks the gem group's left edge */
+.container.single .name-bar {
+    opacity: 1;
+    will-change: clip-path;
+    animation: wipeReveal 0.75s cubic-bezier(0.45, 0, 0.55, 1) forwards 0.05s;
+}
+
+@keyframes gemWipe {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(var(--gem-travel, 452px));
+    }
+}
+
+@keyframes wipeReveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
 }
 
 .shift-left-alt {
     left: 270px;
     animation: shiftLeftAlt 0.7s linear forwards 0.9s;
-}
-
-@keyframes shiftLeft {
-    from {
-        left: 0;
-    }
-    to {
-        left: 180px;
-    }
 }
 
 @keyframes shiftLeftAlt {
