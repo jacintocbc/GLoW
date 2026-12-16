@@ -98,6 +98,24 @@ h1 {
     left: 648px;
 }
 
+/* Swapped doubles (Jann / Adrienne, Andrew / Ian): same left and right slots as the originals */
+.host-4-lead {
+    position: relative;
+    left: -95px;
+}
+
+.host-1-second {
+    position: absolute;
+    left: 1069.875px;
+    top: 8px;
+}
+
+.host-3-second {
+    position: absolute;
+    left: 1069.135px;
+    top: 8px;
+}
+
 .hide {
     display: none;
 }

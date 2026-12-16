@@ -17,7 +17,9 @@
             'Adrienne': { bars: ['.host-1-alt'], group: 'group1' },
             'Adrienne / Jann': { bars: ['.host-1', '.host-2'], group: 'group2' },
             'Ian': { bars: ['.host-3'], group: 'group1' },
-            'Ian / Andrew': { bars: ['.host-3', '.host-4'], group: 'group2' }
+            'Ian / Andrew': { bars: ['.host-3', '.host-4'], group: 'group2' },
+            'Jann / Adrienne': { bars: ['.host-2-lead', '.host-1-second'], group: 'group2' },
+            'Andrew / Ian': { bars: ['.host-4-lead', '.host-3-second'], group: 'group2' }
         };
         let outTimer = null;
         let updateId = 0;
@@ -131,6 +133,14 @@
                         {
                             "text": "Ian / Andrew",
                             "value": "Ian / Andrew"
+                        },
+                        {
+                            "text": "Jann / Adrienne",
+                            "value": "Jann / Adrienne"
+                        },
+                        {
+                            "text": "Andrew / Ian",
+                            "value": "Andrew / Ian"
                         }
                     ]
                 },
@@ -209,6 +219,18 @@
             </div>
             <div class="hide name-bar host-4">
                 <div class="bar-fill"><h1>Andrew Phung</h1></div>
+            </div>
+            <div class="hide name-bar host-2-lead">
+                <div class="bar-fill"><h1>Jann Arden</h1></div>
+            </div>
+            <div class="hide name-bar host-1-second">
+                <div class="bar-fill"><h1>Adrienne Arsenault</h1></div>
+            </div>
+            <div class="hide name-bar host-4-lead">
+                <div class="bar-fill"><h1>Andrew Phung</h1></div>
+            </div>
+            <div class="hide name-bar host-3-second">
+                <div class="bar-fill"><h1>Ian Hanomansing</h1></div>
             </div>
         </div>
 
