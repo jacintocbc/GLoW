@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./L3_SLIDESHOW/L3_SLIDESHOW.css">
     <script>
         let isLooping = true;
+        const WIPE_OFF_MS = 450;
         function runTemplateUpdate() {
             // is Looping Checkbox
             isLoopingCheckbox = htmlDecode(e('f68').innerHTML);
@@ -109,27 +110,22 @@
                         pagesContainer.appendChild(page);
 
                         setTimeout(() => {
-                            // page.classList.add('fade-out');
-
+                            const nextIndex = currentPageIndex + 1 < pages.length ? currentPageIndex + 1 : (isLooping ? 0 : -1);
+                            if (nextIndex === -1) {
+                                // End animation sequence
+                                runAnimationOUT();
+                                return;
+                            }
+                            // Wipe the outgoing picture off to orange, then wipe the next one on
+                            page.classList.add('leaving');
                             setTimeout(() => {
-                                // page.classList.remove('fade-out');
-
-                                // Move to the next page or handle end of loop
-                                currentPageIndex++;
-                                if (currentPageIndex < pages.length) {
-                                    page.style.display = 'none';
-                                    // Show the next page
-                                    showPage(pages[currentPageIndex]);
-                                } else if (isLooping) {
-                                    page.style.display = 'none';
-                                    // Reset index for looping
-                                    currentPageIndex = 0;
-                                    showPage(pages[currentPageIndex]);
-                                } else {
-                                    // End animation sequence
-                                    runAnimationOUT();
-                                }
-                            }, 250); // Duration of fade-out animation
+                                page.classList.remove('leaving');
+                                page.style.display = 'none';
+                                currentPageIndex = nextIndex;
+                                const nextPage = pages[currentPageIndex];
+                                nextPage.classList.add('incoming');
+                                showPage(nextPage);
+                            }, WIPE_OFF_MS);
                         }, transitionDurationNumber); // Duration to stay on screen
                     };
 
