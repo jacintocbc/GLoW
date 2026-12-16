@@ -1397,8 +1397,19 @@ option {
 .revert-btn {
     width: 97% !important;
     position: relative;
-    top: 6px;
     left: 5px;
+    /* Real margins (not a top offset) so the playout info row below is pushed clear of the button */
+    margin-top: 6px;
+    margin-bottom: 12px;
+}
+
+/*
+ * Main controller only (mini has no Revert button): checkbox fields sit one button-gap below
+ * Save / Update / Revert. The buttons are em-sized (and the UI font scales with the window),
+ * so the offset is 3 button heights in em plus their fixed borders / spacing in px.
+ */
+.itemrow .gccheckboxdiv {
+    top: calc(3.8em + 34px);
 }
 
 .button-container {
