@@ -92,12 +92,16 @@ h1 {
 .wipe {
     background-color: #EC5325;
     height: 55px;
-    width: 0;
+    width: calc(100% + 8px);
     position: absolute;
     z-index: 2;
     left: -5px;
     top: 0;
-    animation: wipe-expand 0.5s ease-in-out forwards 0.6s, wipe-clip 0.5s ease-in-out 1s forwards;
+    transform: scaleX(0);
+    transform-origin: left center;
+    will-change: transform, clip-path;
+    backface-visibility: hidden;
+    animation: wipe-expand 0.32s ease-in-out both 0.6s, wipe-clip 0.32s ease-in-out 0.856s forwards;
 }
 
 .font {
@@ -105,7 +109,7 @@ h1 {
     position: relative;
     z-index: 1;
     opacity: 0;
-    animation: fade-in 0.5s ease forwards 1s;
+    animation: fade-in 0.32s ease forwards 0.856s;
     margin-right: 10px;
     margin-left: 5px;
 }
@@ -116,10 +120,10 @@ h1 {
 
 @keyframes wipe-expand {
     0% {
-        width: 0;
+        transform: scaleX(0);
     }
     100% {
-        width: calc(100% + 8px);
+        transform: scaleX(1);
     }
 }
 
