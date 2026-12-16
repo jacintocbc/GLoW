@@ -1,0 +1,115 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L3 Coat Counter</title>
+    <script src="js/spx_interface.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/spx_fonts.css" />
+    <link rel="stylesheet" type="text/css" id="DynamicTheme" href="themes/default.css" />
+    <link rel="stylesheet" href="./L3_COAT_COUNTER/L3_COAT_COUNTER.css">
+    <script>
+        let currentCount = null;
+
+        function runTemplateUpdate() {
+            const value = htmlDecode(e('f1').innerText).trim() || '0';
+            setCount(value);
+        }
+
+        // First value is shown as-is (it comes in with the graphic); later changes roll in
+        function setCount(value) {
+            const counter = e('counter');
+            if (currentCount === null) {
+                counter.innerHTML = '';
+                counter.appendChild(makeNumber(value, ''));
+                currentCount = value;
+                return;
+            }
+            if (value === currentCount) return;
+            // Finish any roll still in progress so rapid updates don't stack up
+            counter.querySelectorAll('.leaving').forEach(el => el.remove());
+            counter.querySelectorAll('.number').forEach(el => {
+                el.classList.remove('entering');
+                el.classList.add('leaving');
+                el.addEventListener('animationend', () => el.remove(), { once: true });
+            });
+            counter.appendChild(makeNumber(value, 'entering'));
+            currentCount = value;
+        }
+
+        function makeNumber(value, stateClass) {
+            const el = document.createElement('span');
+            // Step the size down so 3+ digit counts still fit the 96px count area
+            const sizeClass = value.length >= 4 ? 'xlong' : value.length === 3 ? 'long' : '';
+            el.className = `number ${sizeClass} ${stateClass}`.replace(/\s+/g, ' ').trim();
+            el.innerText = value;
+            return el;
+        }
+
+        function runAnimationIN() {
+        }
+
+        function runAnimationOUT() {
+            document.querySelector('.graphic').classList.add('out');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.title span span').forEach((letter, index) => {
+                letter.style.animationDelay = `${0.45 + index * 0.03}s`;
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        window.SPXGCTemplateDefinition = {
+            "defversion": "1",
+            "description": "Lower Third Coat Counter",
+            "playserver": "OVERLAY",
+            "playchannel": "1",
+            "playlayer": "12",
+            "webplayout": "12",
+            "out": "manual",
+            "dataformat": "json",
+            "uicolor": "3",
+            "DataFields": [
+                {
+                    "field": "f1",
+                    "ftype": "number",
+                    "title": "Coat Count",
+                    "value": "0"
+                }
+            ]
+        };
+    </script>
+</head>
+
+<body>
+    <div id="custom-container">
+        <div class="container">
+            <div class="graphic">
+                <div class="orange-box"></div>
+                <div class="top">
+                    <img class="banner-bg" src="./L3_COAT_COUNTER/coat-counter-banner.png" alt="">
+                    <h1 class="title">
+                        <span class="line-1"><span>A</span><span>n</span><span>d</span><span>r</span><span>e</span><span>w</span><span>&rsquo;</span><span>s</span></span>
+                        <span class="line-2"><span>C</span><span>o</span><span>a</span><span>t</span><span>&nbsp;</span><span>C</span><span>o</span><span>u</span><span>n</span><span>t</span><span>e</span><span>r</span></span>
+                    </h1>
+                    <div class="gem">
+                        <svg class="gem-half" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 70 125.17" preserveAspectRatio="none">
+                            <path d="M0,125.17c34.52,0,70-28.07,70-62.59S34.52,0,0,0v125.17Z" fill="currentColor" />
+                        </svg>
+                        <svg class="gem-arc" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 34.5 125.17" preserveAspectRatio="none">
+                            <path d="M0,125.17c18.71-12.49,34.5-35.84,34.5-62.59S18.71,12.49,0,0v125.17Z" fill="currentColor" />
+                        </svg>
+                    </div>
+                    <div class="count-box">
+                        <div id="counter" class="counter"><span class="number">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display:none;" id="f1"></div>
+</body>
+
+</html>
