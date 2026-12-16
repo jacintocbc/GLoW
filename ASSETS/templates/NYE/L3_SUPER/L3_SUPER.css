@@ -101,7 +101,7 @@ h1 {
     transform-origin: left center;
     will-change: transform, clip-path;
     backface-visibility: hidden;
-    animation: wipe-expand 0.32s ease-in-out both 0.6s, wipe-clip 0.32s ease-in-out 0.856s forwards;
+    animation: wipe-expand 0.32s cubic-bezier(0.37, 0, 0.63, 1) both 0.6s, wipe-clip 0.32s cubic-bezier(0.37, 0, 0.63, 1) 0.856s forwards;
 }
 
 .font {
