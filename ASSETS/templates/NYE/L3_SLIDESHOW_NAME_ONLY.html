@@ -37,6 +37,20 @@
             }, 750);
         }
 
+        // Tries each supported extension in turn until one loads
+        function setImageWithFallback(imgElement, basePath, extensions = ['jpg', 'jpeg', 'png']) {
+            let attempt = 0;
+            imgElement.onerror = () => {
+                attempt++;
+                if (attempt < extensions.length) {
+                    imgElement.src = `${basePath}.${extensions[attempt]}`;
+                } else {
+                    imgElement.onerror = null;
+                }
+            };
+            imgElement.src = `${basePath}.${extensions[0]}`;
+        }
+
         window.onload = function () {
             preparePages();
         }
@@ -75,7 +89,7 @@
                     const imgContainer = document.createElement('div');
                     const imgElement = document.createElement('img');
                     imgContainer.className = 'img-container';
-                    imgElement.src = `./L3_SLIDESHOW/img/${imgSource}.jpg`;
+                    setImageWithFallback(imgElement, `./L3_SLIDESHOW/img/${imgSource}`);
                     
                     imgContainer.appendChild(imgElement);
 
