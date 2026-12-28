@@ -233,7 +233,7 @@ router.post('/saverundownfile/:projectName/:rundownName', async (req, res) => {
     let datafile = path.join(directoryPath, req.params.projectName, 'data', req.params.rundownName) + '.json';
     logger.debug('Saving rundown file ' + datafile + '...');
     let data = req.body;
-    await spx.writeFile(datafile,data);
+    await spx.writeRundownFile(datafile,data);
     io.emit('SPXMessage2Client', {
       spxcmd: "showMessageSlider",
       msg:    "⛔ Rundown data was modified by API. Reload view!",

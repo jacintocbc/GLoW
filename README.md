@@ -446,6 +446,8 @@ All content in SPX is stored as files in `dataroot` folder which is specified in
 
 Projects can be added and removed on the _Projects_ page and rundowns can be added and removed inside project on the _Rundows_ page. Most changes are saved automatically. If the UI becomes unresponsive it is usually fixed by refreshing the current page (Ctrl+R).
 
+Rundown saves write a temporary file before replacing the original, so readers do not see a partially written rundown. If a save fails, check the server log and file permissions or locks; keep backups of important rundowns. Concurrent edits or external programs can still overwrite or corrupt rundown data.
+
 ```
 File structure of dataroot:
 

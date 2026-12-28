@@ -4,6 +4,7 @@
 const logger = require('./logger.js');
 const fs = require('fs');
 const path = require('path');
+const atomicWrite = require('./atomic_write.js');
 const moment = require('moment');
 const wavplayer = require('node-wav-player');
 const PlayoutCCG = require('./playout_casparCG.js');
@@ -821,6 +822,15 @@ module.exports = {
     // console.log('Semver ' + semver + ' = versInt ' + versInt);
     return versInt
   }, // versInt
+
+  writeRundownFile: async function (filepath, data) {
+    if (!filepath) throw new Error('No rundown filepath given.');
+    data.warning = "Modifications done in the SPX will overwrite this file.";
+    data.copyright = "(c) 2020- SPX Graphics (https://spx.graphics)";
+    data.updated = new Date().toISOString();
+    await atomicWrite(filepath, JSON.stringify(data, null, 2));
+    logger.verbose('spx.writeRundownFile - File written OK: ' + filepath);
+  },
 
   writeFile: function (filepath, data) {
     try {

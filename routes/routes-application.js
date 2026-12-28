@@ -693,10 +693,11 @@ router.post('/show/:foldername', spxAuth.CheckLogin, async (req, res) => {
     // spx.talk('Adding a new empty rundown file...');
     try {
       let EmptyJSON = {};
-      await spx.writeFile(datafile,EmptyJSON);
+      await spx.writeRundownFile(datafile,EmptyJSON);
       res.redirect('/gc/' + req.params.foldername + '/' + req.body.filebasename);
     } catch (error) {
       logger.error('Error while creating file: ' + error);
+      res.status(500).send('Error creating rundown file.');
     }; //file written
   }
 }); // post /show/:foldername end
@@ -1045,6 +1046,8 @@ router.post('/gc/:foldername/:filename/', spxAuth.CheckLogin, async (req, res) =
         }
       } catch (error) {
         logger.error('importCSVdata Error: ', error);
+        res.status(500).send('Error importing rundown data.');
+        return;
       }
 
       break;
@@ -1067,11 +1070,13 @@ router.post('/gc/:foldername/:filename/', spxAuth.CheckLogin, async (req, res) =
         } else {
           rundownDataJSONobj.templates = rundownDataJSONobj.templates.concat(ProfileTemplatesArray);
         }
-        await spx.writeFile(data.datafile, rundownDataJSONobj);
+        await spx.writeRundownFile(data.datafile, rundownDataJSONobj);
         res.redirect('/gc/' + data.foldername + '/' + data.listname);  
         return;
       } catch (error) {
           logger.error('addAllItemsToRundown Error while saving file: ', error);
+          res.status(500).send('Error adding items to rundown.');
+          return;
       }; //file written
       break;
 
@@ -1089,12 +1094,13 @@ router.post('/gc/:foldername/:filename/', spxAuth.CheckLogin, async (req, res) =
           rundownDataJSONobj.templates=[];
         }
         rundownDataJSONobj.templates.push(TemplateModel);
-        await spx.writeFile(data.datafile, rundownDataJSONobj);
+        await spx.writeRundownFile(data.datafile, rundownDataJSONobj);
         res.redirect('/gc/' + data.foldername + '/' + data.listname);  
         return;
       } catch (error) {
           logger.error('addItemToRundown Error while saving file: ', error);
-          // console.log('addItemToRundown Error while saving file: ', error);
+          res.status(500).send('Error adding item to rundown.');
+          return;
       }; //file written
 
     case 'removeItemFromRundown': 
@@ -1116,12 +1122,13 @@ router.post('/gc/:foldername/:filename/', spxAuth.CheckLogin, async (req, res) =
 
       try {
         global.rundownData = rundownDataJSONobj;
-        await spx.writeFile(data.datafile, rundownDataJSONobj);
+        await spx.writeRundownFile(data.datafile, rundownDataJSONobj);
         res.status(200).send('Item removed ok.'); // ok 200 AJAX RESPONSE
         return;
       } catch (error) {
         logger.error('removeItemFromRundown Error while saving file: ', error);
-        // console.log('removeItemFromRundown Error while saving file: ', error);
+        res.status(500).send('Error removing item from rundown.');
+        return;
       }; //file written
       break;
 
@@ -1154,12 +1161,13 @@ router.post('/gc/:foldername/:filename/', spxAuth.CheckLogin, async (req, res) =
       // console.log('Saving new data ', rundownDataJSONobj.templates);
 
       try {
-          await spx.writeFile(data.datafile, rundownDataJSONobj);
+          await spx.writeRundownFile(data.datafile, rundownDataJSONobj);
           res.status(200).send('Item duplicated ok.'); // ok 200 AJAX RESPONSE
           return;
       } catch (error) {
           logger.error('duplicateRundownItem Error while saving file: ', error);
-          // console.log('duplicateRundownItem Error while saving file: ', error);
+          res.status(500).send('Error duplicating rundown item.');
+          return;
       }; //file written
       break;
 
@@ -1478,7 +1486,7 @@ router.post('/gc/playout', spxAuth.CheckLogin, async (req, res) => {
       // Added in 1.3.0
       if (!preventSave) {
         logger.debug('Persisting rundown data to disk....');
-        await spx.writeFile(RundownFile, RundownData);
+        await spx.writeRundownFile(RundownFile, RundownData);
       } else {
         logger.debug('preventSave enabled, no need to persist to disk.');
       }
@@ -1552,7 +1560,7 @@ router.post('/gc/clearPlayouts', spxAuth.CheckLogin, async (req, res) => {
       item.onair = "false"
     });
     RundownData.updated = new Date().toISOString();
-    await spx.writeFile(RundownFile,RundownData);
+    await spx.writeRundownFile(RundownFile,RundownData);
     
     // Clear CasparCG -------------------
     if (!spx.CCGServersConfigured){ return } // exit early, no need to do any CasparCG work
@@ -1587,7 +1595,7 @@ router.post('/gc/sortTemplates', spxAuth.CheckLogin, async (req, res) => {
       });
       RundownData.templates = TempArr;
       RundownData.updated = new Date().toISOString();
-      await spx.writeFile(RundownFile,RundownData);
+      await spx.writeRundownFile(RundownFile,RundownData);
       global.rundownData = RundownData; // Added in 1.1.2
       res.status(200).send('Rundown sorting saved.'); // ok 200 AJAX RESPONSE
     }
@@ -1690,7 +1698,7 @@ router.post('/gc/saveItemChanges', spxAuth.CheckLogin, async (req, res) => {
         }
     });
     global.rundownData = RundownData; // push to memory also for next take
-    await spx.writeFile(RundownFile,RundownData);
+    await spx.writeRundownFile(RundownFile,RundownData);
     var htmlSnippetForCollapse = spx.generateCollapsedHeadline(DataFieldsForCollapsePreview);
     let response = ['Item changes saved', htmlSnippetForCollapse]
     res.status(200).send(response); // ok 200 AJAX RESPONSE
@@ -1953,7 +1961,7 @@ async function SaveRundownDataToDisc(filepathFromCSVimport=false) {
       if (targetRundownFile) {
         RundownData.updated = new Date().toISOString();
         RundownData = await spx.RemoveFilepathKey(RundownData); // Added in 1.3.0
-        await spx.writeFile(targetRundownFile,RundownData); // 1.1.0
+        await spx.writeRundownFile(targetRundownFile,RundownData); // 1.1.0
       } else {
         logger.verbose('No targetRundownFile known, cannot save.');
       }
@@ -1962,7 +1970,7 @@ async function SaveRundownDataToDisc(filepathFromCSVimport=false) {
     }
   } catch (error) {
     logger.error('SaveRundownDataToDisc Error: ' + error);
-    return ('SaveRundownDataToDisc: error',error);
+    throw error;
   }
 }
 

@@ -1,0 +1,4 @@
+{
+  "watch": ["server.js", "routes/", "utils/", "locales/"],
+  "ignore": ["config*.json", "ASSETS/", "DATAROOT*/", "LOG/"]
+}

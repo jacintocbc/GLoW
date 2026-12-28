@@ -895,7 +895,7 @@ const apiHandler = require('../utils/api-handlers.js');
 
         RundownData.updated = new Date().toISOString();
         global.rundownData = RundownData;
-        await spx.writeFile(datafile,RundownData);
+        await spx.writeRundownFile(datafile,RundownData);
         logger.verbose('Changed item ID to ' + newI);
         return res.status(200).send('ID changed to ' + newI);
       } catch (error) {
@@ -938,7 +938,7 @@ const apiHandler = require('../utils/api-handlers.js');
 
         RundownData.updated = new Date().toISOString();
         global.rundownData = RundownData; // push to memory also for next take
-        await spx.writeFile(datafile,RundownData);
+        await spx.writeRundownFile(datafile,RundownData);
         logger.verbose('ChangeItemData: file: [' + file + '], ID: [' + epoc + '], key: [' + prop + '], value: [' + valu + ']')
         return res.status(200).send(prop + ' changed to ' + valu);
       } catch (error) {
@@ -1049,7 +1049,7 @@ const apiHandler = require('../utils/api-handlers.js');
 
         content.generated = "File was " + generatedMessage + " by SPX API " + new Date().toISOString();
         logger.verbose('API endpoint POST: rundown/json ' + generatedMessage + ' ' + absFile + '.')
-        spx.writeFile(absFile, content);
+        await spx.writeRundownFile(absFile, content);
 
         io.emit('refresh');
         res.status(200).json({
