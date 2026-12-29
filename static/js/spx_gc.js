@@ -4218,7 +4218,7 @@ function parseNsmlData(nsmlString) {
 // Get Rundown
 function getRundownForiNews(iNewsArray) {
     // Read the target rundown file itself; /rundown/get returns whichever rundown is in server memory.
-    axios.get('http://localhost:5656/api/v1/rundown/json', { params: { project: 'NYE', rundown: 'NYE' } })
+    axios.get('/api/v1/rundown/json', { params: { project: 'NYE', rundown: 'NYE' } })
         .then(response => {
             const existingRundown = response.data && typeof response.data === 'object' ? response.data : {};
             if (!Array.isArray(existingRundown.templates)) existingRundown.templates = [];
@@ -4431,7 +4431,7 @@ function updateRundownForiNews(existingRundown, iNewsArray) {
     }
     data.content.templates.push(template);
 
-    axios.post('http://localhost:5656/api/v1/rundown/json', data)
+    axios.post('/api/v1/rundown/json', data)
         .then(response => {
             console.log('populate rundown', response.data);
         })
@@ -4498,7 +4498,7 @@ function populateRundownForiNews(iNewsArray) {
         data.content.templates.push(template);
     });
 
-    axios.post('http://localhost:5656/api/v1/rundown/json', data)
+    axios.post('/api/v1/rundown/json', data)
         .then(response => {
             console.log('populate rundown', response.data);
         })
@@ -4516,7 +4516,7 @@ let savedRundown;
 // Get Rundown
 function getRundownPlayAll() {
     clearAllTimeouts();
-    axios.get('http://localhost:5656/api/v1/rundown/get')
+    axios.get('/api/v1/rundown/get')
         .then(response => {
             let existingRundown;
             if (response.data) {
@@ -4620,7 +4620,7 @@ function playAllControl() {
 
 // Focus First
 function focusFirstControl() {
-    axios.get('http://localhost:5656/api/v1/rundown/focusFirst')
+    axios.get('/api/v1/rundown/focusFirst')
         .then(response => {
             console.log('Focus First');
         })
@@ -4631,7 +4631,7 @@ function focusFirstControl() {
 
 // Focus Next
 function focusNextControl() {
-    axios.get('http://localhost:5656/api/v1/rundown/focusNext')
+    axios.get('/api/v1/rundown/focusNext')
         .then(response => {
             console.log('Focus Next');
         })
@@ -4642,7 +4642,7 @@ function focusNextControl() {
 
 // Play Focused
 function playFocused() {
-    axios.get('http://localhost:5656/api/v1/item/play')
+    axios.get('/api/v1/item/play')
         .then(response => {
             console.log('Play Focused');
         })
@@ -4653,7 +4653,7 @@ function playFocused() {
 
 // Stop Focused
 function stopFocused() {
-    axios.get('http://localhost:5656/api/v1/item/stop')
+    axios.get('/api/v1/item/stop')
         .then(response => {
             console.log('Stop Focused');
         })
