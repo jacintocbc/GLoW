@@ -84,6 +84,17 @@ h1 {
     left: 25px;
     display: none;
 }
+
+.location.kids {
+    font-size: 38px;
+    line-height: 1.15;
+    /* Keep the two-line block from pushing the headline down */
+    vertical-align: top;
+}
+
+.location.kids strong {
+    font-weight: 800;
+}
   
 @keyframes fadeIn {
     0% {

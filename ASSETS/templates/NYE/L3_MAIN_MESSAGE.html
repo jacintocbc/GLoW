@@ -43,6 +43,8 @@
                 mainTitleContainer.style.display = 'none';
                 const happyNewYearContainer = document.querySelector('.new-year');
                 happyNewYearContainer.style.display = 'inline-block';
+                document.querySelector('.new-year .kids-word').style.display =
+                    timeCode === 'Kids Countdown' ? 'inline-block' : 'none';
                 const happyNewYearElements = document.querySelectorAll('.new-year span');
                 happyNewYearElements.forEach((el, index) => {
                     el.classList.add('new-year-animation');
@@ -286,6 +288,13 @@
         function triggerLocations(timeCode) {
             const locationSpan = document.querySelector('.location');
             locationSpan.style.display = 'inline-block';
+            if (timeCode === 'Kids Countdown') {
+                clearInterval(interval);
+                locationSpan.classList.add('kids');
+                locationSpan.innerHTML = '<strong>Watch this online:</strong><br>youtube.com/cbckids';
+                return;
+            }
+            locationSpan.classList.remove('kids');
             startCountdown(timeCode);
         }
 
@@ -323,6 +332,10 @@
                     "title": "Countdown",
                     "value": "Countdown 3",
                     "items": [
+                        {
+                            "text": "Kids Countdown (8:30 PM EST)",
+                            "value": "Kids Countdown"
+                        },
                         {
                             "text": "Countdown 1 (10:30 PM EST)",
                             "value": "Countdown 1"
@@ -381,6 +394,7 @@
               </span>
               <span class="new-year">
                 <span>Happy</span>
+                <span class="kids-word">Kids</span>
                 <span>New</span>
                 <span>Year!</span>
               </span>
