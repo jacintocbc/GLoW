@@ -4217,13 +4217,16 @@ function parseNsmlData(nsmlString) {
 
 // Get Rundown
 function getRundownForiNews(iNewsArray) {
-    axios.get('http://localhost:5656/api/v1/rundown/get')
+    // Read the target rundown file itself; /rundown/get returns whichever rundown is in server memory.
+    axios.get('http://localhost:5656/api/v1/rundown/json', { params: { project: 'NYE', rundown: 'NYE' } })
         .then(response => {
-            const existingRundown = response.data;
+            const existingRundown = response.data && typeof response.data === 'object' ? response.data : {};
+            if (!Array.isArray(existingRundown.templates)) existingRundown.templates = [];
             updateRundownForiNews(existingRundown, iNewsArray);
         })
         .catch(error => {
             console.error('Error:', error);
+            alert('Could not load the NYE rundown. Check the server log.');
         });
 }
 
@@ -4434,6 +4437,7 @@ function updateRundownForiNews(existingRundown, iNewsArray) {
         })
         .catch(error => {
             console.error('Error:', error);
+            alert('Could not save the rundown item. Check the server log.');
         });
 }
 
