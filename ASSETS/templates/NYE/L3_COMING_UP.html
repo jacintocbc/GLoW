@@ -14,22 +14,53 @@
             document.querySelector('.container').classList.toggle('with-text', withText);
             e('text-box').classList.toggle('hide', !withText);
 
-            ['f2', 'f3'].forEach(id => {
-                const text = htmlDecode(e(id).innerText).trim();
+            // Banner Text preset (f8) is "Line 1 | Line 2 | image file"; custom lines (f2/f3) override the text
+            const [presetLine1 = '', presetLine2 = '', presetImage = ''] = htmlDecode(e('f8').innerText).split('|').map(part => part.trim());
+            const customLine1 = htmlDecode(e('f2').innerText).trim();
+            const customLine2 = htmlDecode(e('f3').innerText).trim();
+            const useCustom = customLine1.length > 0 || customLine2.length > 0;
+            const lines = useCustom ? [customLine1, customLine2] : [presetLine1, presetLine2];
+
+            ['f2', 'f3'].forEach((id, index) => {
+                const text = lines[index];
                 e(`${id}_gfx`).innerText = text;
                 e(`${id}_gfx`).classList.toggle('hide', text.length === 0);
             });
+            document.fonts.ready.then(fitTextLines);
 
-            const imageSrc = htmlDecode(e('f4').innerText).trim();
-            if (imageSrc) {
-                e('picture').src = imageSrc;
-            }
+            // Picking anything other than the placeholder in Picture (f4) overrides the preset's image
+            const placeholder = './L3_COMING_UP/img/placeholder.jpg';
+            const pickedImage = htmlDecode(e('f4').innerText).trim();
+            const usePicked = pickedImage && !pickedImage.endsWith('placeholder.jpg');
+            const imageSrc = usePicked ? pickedImage : (presetImage ? `./L3_COMING_UP/img/${presetImage}` : placeholder);
+            e('picture').onerror = () => {
+                e('picture').onerror = null;
+                e('picture').src = placeholder;
+            };
+            e('picture').src = imageSrc;
 
             // Photo zoom (%) and X / Y offset (px) within the 171x96 matte
             const zoom = (parseFloat(htmlDecode(e('f5').innerText)) || 100) / 100;
             const photoX = parseFloat(htmlDecode(e('f6').innerText)) || 0;
             const photoY = parseFloat(htmlDecode(e('f7').innerText)) || 0;
             e('picture').style.transform = `translate(${photoX}px, ${photoY}px) scale(${zoom})`;
+        }
+
+        // Shrink both lines by the same factor if either overflows the text box
+        function fitTextLines() {
+            const lines = [e('f2_gfx'), e('f3_gfx')];
+            lines.forEach(el => el.style.fontSize = '');
+            let scale = 1;
+            lines.forEach(el => {
+                if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth) {
+                    scale = Math.min(scale, el.clientWidth / el.scrollWidth);
+                }
+            });
+            if (scale < 1) {
+                lines.forEach(el => {
+                    el.style.fontSize = `${parseFloat(getComputedStyle(el).fontSize) * scale}px`;
+                });
+            }
         }
 
         function runAnimationIN() {
@@ -74,16 +105,42 @@
                     ]
                 },
                 {
+                    "field": "f8",
+                    "ftype": "dropdown",
+                    "title": "Banner Text",
+                    "value": "New Year's Eve | Countdown for Kids! | 1 - KIDS COUNTDOWN.png",
+                    "items": [
+                        { "text": "New Year's Eve Countdown for Kids!", "value": "New Year's Eve | Countdown for Kids! | 1 - KIDS COUNTDOWN.png" },
+                        { "text": "Play along with Adrienne and Jann!", "value": "Play along with | Adrienne and Jann! | 2 - JANN-ADRIENNE.png" },
+                        { "text": "Guess the Lyrics with Carly Rae Jepsen!", "value": "Guess the Lyrics with | Carly Rae Jepsen! | 3 - GAMES JEPSEN.JPG" },
+                        { "text": "Fireworks Science with Anthony!", "value": "Fireworks Science | with Anthony! | 4 - FIREWORKS SCIENCE.JPG" },
+                        { "text": "More Science Fun with Anthony!", "value": "More Science Fun | with Anthony! | 5 - ANTHONY MORGAN.png" },
+                        { "text": "Science Fun with Anthony!", "value": "Science Fun | with Anthony! | 5 - ANTHONY MORGAN.png" },
+                        { "text": "Skating with the PWHL's Sceptres!", "value": "Skating with the | PWHL's Sceptres! | 7 - SCEPTRES SKATING.jpg" },
+                        { "text": "Quidi Vidi Countdown!", "value": "Quidi Vidi | Countdown! | 8 - QUIDI VIDI COUNT.jpg" },
+                        { "text": "New Year's in the Maritimes!", "value": "New Year's in | the Maritimes! | 9 - MARITIMES FIREWORKS.jpg" },
+                        { "text": "Dwayne Gretzky Performing Live!", "value": "Dwayne Gretzky | Performing Live! | 10 - DWAYNE GRETZKY.png" },
+                        { "text": "More Music from Wing Night!", "value": "More Music from | Wing Night! | 11 - WING NIGHT.jpg" },
+                        { "text": "Ontario, Quebec and Manitoba Welcome 2027!", "value": "Ontario, Quebec and | Manitoba Welcome 2027! | 12 - ONT FIREWORKS.jpg" },
+                        { "text": "More Music from Dwayne Gretzky!", "value": "More Music from | Dwayne Gretzky! | 13 - DWAYNE G 2.jpg" },
+                        { "text": "Sledge Hockey Showdown!", "value": "Sledge Hockey | Showdown! | 14 - SLEDGE HOCKEY.png" },
+                        { "text": "Countdown in Alberta, Saskatchewan and N.W.T.", "value": "Countdown in Alberta, | Saskatchewan and N.W.T. | 17 - ALTA NEW YEAR.jpg" },
+                        { "text": "Get to Know Royal Tusk", "value": "Get to Know | Royal Tusk | 18 - ROYAL TUSK.jpg" },
+                        { "text": "Fun and Games with Ian and Andrew!", "value": "Fun and Games with | Ian and Andrew! | 19 - IAN-ANDREW.jpg" },
+                        { "text": "Canada's Final Countdown to the New Year!", "value": "Canada's Final Countdown | to the New Year! | 20 - BC NEW YEAR.JPG" }
+                    ]
+                },
+                {
                     "field": "f2",
                     "ftype": "textfield",
-                    "title": "Text Line 1",
-                    "value": "Science with"
+                    "title": "Custom Line 1",
+                    "value": ""
                 },
                 {
                     "field": "f3",
                     "ftype": "textfield",
-                    "title": "Text Line 2",
-                    "value": "Anthony Morgan!"
+                    "title": "Custom Line 2",
+                    "value": ""
                 },
                 {
                     "field": "f4",
@@ -123,7 +180,7 @@
                 <div class="orange-box"></div>
                 <div class="top">
                     <img class="banner-bg" src="./L3_COMING_UP/coming-up-banner.png" alt="">
-                    <div class="picture-frame"><img id="picture" class="picture" src="./L3_COMING_UP/img/placeholder.jpg" alt=""></div>
+                    <div class="picture-frame"><img id="picture" class="picture" src="./L3_COMING_UP/img/1 - KIDS COUNTDOWN.png" alt=""></div>
                     <h1 class="title">
                         <span class="line-1"><span>C</span><span>o</span><span>m</span><span>i</span><span>n</span><span>g</span></span>
                         <span class="line-2"><span>U</span><span>p</span><span>!</span></span>
@@ -138,8 +195,8 @@
                     </div>
                 </div>
                 <div id="text-box" class="text-box">
-                    <h2 id="f2_gfx">Science with</h2>
-                    <h2 id="f3_gfx">Anthony Morgan!</h2>
+                    <h2 id="f2_gfx">New Year's Eve</h2>
+                    <h2 id="f3_gfx">Countdown for Kids!</h2>
                 </div>
             </div>
         </div>
@@ -152,6 +209,7 @@
     <div style="display:none;" id="f5"></div>
     <div style="display:none;" id="f6"></div>
     <div style="display:none;" id="f7"></div>
+    <div style="display:none;" id="f8"></div>
 </body>
 
 </html>
