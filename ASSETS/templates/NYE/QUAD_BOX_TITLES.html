@@ -9,19 +9,40 @@
     <link rel="stylesheet" type="text/css" id="DynamicTheme" href="themes/default.css" />
     <link rel="stylesheet" href="./QUAD_BOX_TITLES/QUAD_BOX_TITLES.css">
     <script>
+        // Presets override the Boxes dropdown and box text fields; 2 names = Top 2 Only
+        const PRESETS = {
+            "Toronto / Edmonton": ["Toronto", "Edmonton"],
+            "Edmonton / Banff": ["Edmonton", "Banff"],
+            "Wolfville / Moncton": ["Wolfville, N.S.", "Moncton, N.B."],
+            "Winnipeg / Ottawa / Nova Scotia / Newfoundland": ["Winnipeg", "Ottawa", "Nova Scotia", "Newfoundland"],
+            "Nova Scotia / Montreal / Inuvik / Toronto": ["Nova Scotia", "Montreal", "Inuvik", "Toronto"],
+            "Quidi Vidi / Charlottetown / Edmonton / Winnipeg": ["Quidi Vidi", "Charlottetown, PEI", "Edmonton", "Winnipeg"]
+        };
+
         function runTemplateUpdate() {
-            const topOnly = htmlDecode(e('f5').innerText).trim() === 'Top 2 Only';
-            ['f1', 'f2', 'f3', 'f4'].forEach(id => {
-                const text = htmlDecode(e(id).innerHTML).trim();
+            const preset = PRESETS[htmlDecode(e('f6').innerText).trim()];
+            const topOnly = preset
+                ? preset.length === 2
+                : htmlDecode(e('f5').innerText).trim() === 'Top 2 Only';
+            ['f1', 'f2', 'f3', 'f4'].forEach((id, i) => {
+                const text = preset
+                    ? (preset[i] || '')
+                    : htmlDecode(e(id).innerHTML).trim();
                 const label = e(`${id}_gfx`);
                 label.innerText = text;
                 const isBottom = id === 'f3' || id === 'f4';
                 label.parentElement.classList.toggle('hide', text.length === 0 || (topOnly && isBottom));
             });
-            // Bottom / Left Property
+            // Mode defaults; field values are added on top as adjustments
+            const mainYBase = topOnly ? 0 : -15;
+            const boxBase = topOnly
+                ? { f1: [-190, -215], f2: [0, -215] }
+                : {};
+            const num = id => parseFloat(htmlDecode(e(id).innerText)) || 0;
+
             const wrapper = document.getElementById('custom-container');
-            wrapper.style.bottom = `${htmlDecode(e('f97').innerText)}px`;
-            wrapper.style.left = `${htmlDecode(e('f98').innerText)}px`;
+            wrapper.style.bottom = `${mainYBase + num('f97')}px`;
+            wrapper.style.left = `${num('f98')}px`;
 
             // Per-box offsets: positive Y moves up, positive X moves right
             const offsets = {
@@ -31,8 +52,9 @@
                 f4: ['f95', 'f96']
             };
             Object.entries(offsets).forEach(([id, [xField, yField]]) => {
-                const x = parseFloat(htmlDecode(e(xField).innerText)) || 0;
-                const y = parseFloat(htmlDecode(e(yField).innerText)) || 0;
+                const [baseX, baseY] = boxBase[id] || [0, 0];
+                const x = baseX + num(xField);
+                const y = baseY + num(yField);
                 e(`${id}_gfx`).parentElement.style.translate = `${x}px ${-y}px`;
             });
         }
@@ -58,6 +80,21 @@
             "dataformat": "json",
             "uicolor": "6",
             "DataFields": [
+                {
+                    "field": "f6",
+                    "ftype": "dropdown",
+                    "title": "Preset",
+                    "value": "Custom",
+                    "items": [
+                        { "text": "Custom (use fields below)", "value": "Custom" },
+                        { "text": "Toronto / Edmonton", "value": "Toronto / Edmonton" },
+                        { "text": "Edmonton / Banff", "value": "Edmonton / Banff" },
+                        { "text": "Wolfville, N.S. / Moncton, N.B.", "value": "Wolfville / Moncton" },
+                        { "text": "Winnipeg / Ottawa / Nova Scotia / Newfoundland", "value": "Winnipeg / Ottawa / Nova Scotia / Newfoundland" },
+                        { "text": "Nova Scotia / Montreal / Inuvik / Toronto", "value": "Nova Scotia / Montreal / Inuvik / Toronto" },
+                        { "text": "Quidi Vidi / Charlottetown, PEI / Edmonton / Winnipeg", "value": "Quidi Vidi / Charlottetown / Edmonton / Winnipeg" }
+                    ]
+                },
                 {
                     "field": "f5",
                     "ftype": "dropdown",
@@ -178,6 +215,7 @@
             <div style="display:none;" id="f3"></div>
             <div style="display:none;" id="f4"></div>
             <div style="display:none;" id="f5"></div>
+            <div style="display:none;" id="f6"></div>
             <div style="opacity:0;" id="f97"></div>
             <div style="opacity:0;" id="f98"></div>
             <div style="opacity:0;" id="f89"></div>
