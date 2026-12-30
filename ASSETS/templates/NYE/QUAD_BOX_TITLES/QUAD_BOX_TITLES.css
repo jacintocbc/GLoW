@@ -31,7 +31,8 @@ body {
     inset: 0;
 }
 
-/* Full-frame layer so f97 / f98 nudge all four titles together */
+/* Full-frame layer so f97 / f98 nudge all four titles together.
+   Each box can also be offset individually via f89-f96 (applied as `translate`). */
 #custom-container {
     position: absolute;
     bottom: 0px;

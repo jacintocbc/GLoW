@@ -22,6 +22,19 @@
             const wrapper = document.getElementById('custom-container');
             wrapper.style.bottom = `${htmlDecode(e('f97').innerText)}px`;
             wrapper.style.left = `${htmlDecode(e('f98').innerText)}px`;
+
+            // Per-box offsets: positive Y moves up, positive X moves right
+            const offsets = {
+                f1: ['f89', 'f90'],
+                f2: ['f91', 'f92'],
+                f3: ['f93', 'f94'],
+                f4: ['f95', 'f96']
+            };
+            Object.entries(offsets).forEach(([id, [xField, yField]]) => {
+                const x = parseFloat(htmlDecode(e(xField).innerText)) || 0;
+                const y = parseFloat(htmlDecode(e(yField).innerText)) || 0;
+                e(`${id}_gfx`).parentElement.style.translate = `${x}px ${-y}px`;
+            });
         }
 
         function runAnimationIN() {
@@ -96,6 +109,54 @@
                     "ftype": "number",
                     "title": "Main X-Axis",
                     "value": "0"
+                },
+                {
+                    "field": "f89",
+                    "ftype": "number",
+                    "title": "Top Left X-Axis",
+                    "value": "0"
+                },
+                {
+                    "field": "f90",
+                    "ftype": "number",
+                    "title": "Top Left Y-Axis",
+                    "value": "0"
+                },
+                {
+                    "field": "f91",
+                    "ftype": "number",
+                    "title": "Top Right X-Axis",
+                    "value": "0"
+                },
+                {
+                    "field": "f92",
+                    "ftype": "number",
+                    "title": "Top Right Y-Axis",
+                    "value": "0"
+                },
+                {
+                    "field": "f93",
+                    "ftype": "number",
+                    "title": "Bottom Left X-Axis",
+                    "value": "0"
+                },
+                {
+                    "field": "f94",
+                    "ftype": "number",
+                    "title": "Bottom Left Y-Axis",
+                    "value": "0"
+                },
+                {
+                    "field": "f95",
+                    "ftype": "number",
+                    "title": "Bottom Right X-Axis",
+                    "value": "0"
+                },
+                {
+                    "field": "f96",
+                    "ftype": "number",
+                    "title": "Bottom Right Y-Axis",
+                    "value": "0"
                 }
             ]
         };
@@ -119,6 +180,14 @@
             <div style="display:none;" id="f5"></div>
             <div style="opacity:0;" id="f97"></div>
             <div style="opacity:0;" id="f98"></div>
+            <div style="opacity:0;" id="f89"></div>
+            <div style="opacity:0;" id="f90"></div>
+            <div style="opacity:0;" id="f91"></div>
+            <div style="opacity:0;" id="f92"></div>
+            <div style="opacity:0;" id="f93"></div>
+            <div style="opacity:0;" id="f94"></div>
+            <div style="opacity:0;" id="f95"></div>
+            <div style="opacity:0;" id="f96"></div>
         </div>
     </div>
 </body>
